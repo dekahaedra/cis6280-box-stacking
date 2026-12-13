@@ -1,0 +1,46 @@
+% Numbers: results/summarize.py, read 2026-12-13 18:20 EST, with 835 of 900 episodes done.
+% UPDATE the three marked rows and the sentence when the last 65 episodes (seeds 2 and 3) have finished.
+
+\providecommand{\pending}[1]{\textcolor{predict}{#1}}% orange = interim value, to be replaced when the runs finish
+On the course benchmark our agent stacks \pending{3.72} boxes on average, against 1.41 for the stronger course baseline, at 2.1
+times the baseline planner's agent time. Table~\ref{tab:official} reports the course's \texttt{evaluate.py} on the 300
+validation scenes with sampler seeds 0, 2 and 3; \todo{seeds 2 and 3 currently cover 265 and 270 of the 300 scenes}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{\todo{caption.} Official evaluation: \texttt{evaluate.py}, 300 validation scenes, target count 4, horizon
+1{,}795 steps. Mean boxes is the evaluator's score, of 4. Orange values are interim.}
+\label{tab:official}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Agent & Sampler seed & Scenes & Mean boxes & Reaching all 4 \\
+\midrule
+Course baseline: policy alone & 0, 2, 3 & 300 each & 1.27 & 1.1\% \\
+Course baseline: policy + planner & 0, 2, 3 & 300 each & 1.41 & 2.4\% \\
+\midrule
+Ours & 0 & 300 & 3.76 & 78.7\% \\
+Ours & 2 & \pending{265} & \pending{3.70} & \pending{72.5\%} \\
+Ours & 3 & \pending{270} & \pending{3.70} & \pending{73.0\%} \\
+Ours, pooled & 0, 2, 3 & \pending{835 episodes} & \pending{3.72} & \pending{74.9\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Config.} Planner \texttt{replan\_h80\_k20\_i1\_ft3} ($H = 80$, $K = 20$, 256 candidates, one CEM iteration,
+world model after training stage 3) with the vision model and Kalman filter measuring every 10 steps; all settings are
+in Table~\ref{tab:hyper}. The agent is called through the evaluator with an empty configuration (\texttt{--configs '\{\}'}).
+
+\paragraph{Compute ratio.} Mean \texttt{agent\_s} per episode is 29.5~s for our agent and 13.8~s for the course's
+baseline planner, both measured with one worker on the same idle GPU (RTX~5090): a ratio of 2.1, within the limit of 3.
+
+\todo{Say that the benchmark runs themselves shared the GPU (their \texttt{agent\_s} is about 123~s), and that the
+29.5~s comes from a separate 20-scene run on an idle GPU, which is the figure comparable with the baseline's.}
+
+\todo{Other evaluator fields worth one sentence: 97.5\% of episodes reach at least 3 boxes; 23 of 835 episodes have a
+box fall to the ground; pooled 95\% bootstrap interval 3.68--3.75.}
+
+\todo{Track: Training (the world model is ours). Performance formula: $10 + 10 \times (3.72 - 1.41) / 1.0$, clipped at 20.}
+
+\todo{Seeds 2 and 3 were run in chunks of 10 scenes (one report file per chunk), seed 0 as one report; say so and
+point to the JSON files shipped with the code.}

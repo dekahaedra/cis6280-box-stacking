@@ -6,7 +6,7 @@
 % Experiment B = evidence for each stage we changed.
 
 % Rubric: Experiment A (10), Training track: with and without world-model ranking of candidates.
-\section{Experiment A: planning with and without the world model}
+\subsection{Experiment A: planning with and without the world model}
 \label{sec:exp-a}
 
 Model-based refinement of the script outperforms a model-free baseline only in closed loop, when the planning horizon
@@ -34,8 +34,8 @@ Script & 20 & 2.25 & 0\% & 0.05 s \\
 Script & 30 & 2.20 & 0\% & 0.2 s \\
 \texttt{+} random offsets, no world model & 30 & 3.00 & 27\% & 0.2 s \\
 \texttt{+} CEM, $H = 20$ & 30 & 2.80 & 7\% & 11.9 s \\
-\texttt{+} $H = 80$ & 30 & 3.63 & 70\% & 19.5 s \\
-\texttt{+} world model after training stage 3 & 30 & 4.00 & 100\% & 20.6 s \\
+\texttt{+} CEM, $H = 80$ & 30 & 3.63 & 70\% & 19.5 s \\
+\texttt{+} CEM, on-policy fine-tuned world model & 30 & 4.00 & 100\% & 20.6 s \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -53,7 +53,7 @@ one sentence.}
 \todo{State that $H$, $K$ and the world model were selected on these same 30 scenes.}
 
 % Rubric: Experiment B (10), Training track: evidence for each stage we changed.
-\section{Experiment B: vision and the world model are complementary}
+\subsection{Experiment B: vision and the world model are complementary}
 \label{sec:exp-b}
 
 Neither the vision model nor the world model suffices as the sole source of the state estimate; fused by the Kalman
