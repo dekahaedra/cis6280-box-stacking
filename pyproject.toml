@@ -1,0 +1,20 @@
+[project]
+name = "box-stacking-agent"
+version = "1.0.0"
+description = "CIS 6280 final project: four-box stacking from two camera views with a tracked-state world model and a replanning CEM controller"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.14.0",            # these three: the course lock (requirements-worldmodel-lock.txt). another mujoco gives other physics
+    "numpy==2.5.3",
+    "mujoco==3.13.0",
+    "scipy==1.18.1",
+    "einops==0.8.2",
+    "world-model-gym",          # the course repository (cube_pick, assignment): setup.sh clones it at the pinned commit
+]
+
+# Scripts are run from the repository root (`uv run python eval_course.py ...`), which puts `stack/` on the path.
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+world-model-gym = { path = "third_party/cis6280", editable = true }

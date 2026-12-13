@@ -1,0 +1,39 @@
+% Figure 1 (draft): the agent's loop. Blue = what it sees, orange = what it predicts, green = what it decides.
+\begin{tikzpicture}[
+    font=\footnotesize, >={Stealth[length=2mm]},
+    block/.style={draw=#1, line width=.8pt, rounded corners=2pt, fill=#1!8, minimum height=11mm, text width=30mm, align=center, inner sep=3pt},
+    io/.style={draw=muted, line width=.6pt, rounded corners=2pt, fill=band!60, minimum height=9mm, text width=31mm, align=center, inner sep=3pt},
+    flow/.style={->, line width=.7pt, draw=muted},
+    back/.style={->, line width=.7pt, draw=see},
+    lab/.style={font=\scriptsize, text=muted, align=center},
+  ]
+  % input
+  \node[io] (frames) {two camera images\\128 px, every 5 steps};
+
+  % perception
+  \node[block=see, right=18mm of frames] (fit) {\textbf{vision model}\\silhouette fit of each box};
+  \node[block=predict, below=40mm of fit] (wm) {\textbf{world model}\\box pose under a commanded hand};
+  \node[block=see, right=22mm of fit, text width=27mm, minimum height=20mm] (kf) at ($(fit.east)!.5!(wm.east)$) {\textbf{Kalman filter}\\per box:\\pose + uncertainty};
+
+  % acting
+  \node[block=decide, right=14mm of kf, yshift=24mm] (script) {\textbf{script}\\which box, where to, scripted hand path};
+  \node[block=decide, right=14mm of kf, yshift=-24mm] (search) {\textbf{search}\\wrist offset + grip, 80 steps ahead};
+  \node[io, right=10mm of search, text width=20mm] (act) {next 20 steps of actions};
+
+  % forward flows
+  \draw[flow] (frames) -- (fit);
+  \draw[flow] (fit.east) -| node[lab, pos=.25, above] {measured pose} ($(kf.north)+(4mm,0)$);
+  \draw[flow] (wm.east) -| node[lab, pos=.25, below] {predicted pose} ($(kf.south)+(4mm,0)$);
+  % the filter feeds back to both models
+  \draw[back] ($(kf.west)+(0,5mm)$) -| node[lab, pos=.75, right, text=see, align=left] {where to look:\\prediction $\pm$ 3 sigma} (fit.south);
+  \draw[back] ($(kf.west)+(0,-5mm)$) -| node[lab, pos=.75, right, text=see, align=left] {its own last\\10 poses} (wm.north);
+
+  \draw[flow] (kf.east) -- ++(5mm,0) |- node[lab, pos=.72, above] {poses} (script.west);
+  \draw[flow] (kf.east) -- ++(5mm,0) |- (search.west);
+  \draw[flow] (script) -- node[lab, right] {$u^{\mathrm{script}}$} (search);
+  \draw[flow] (search) -- (act);
+  % the world model is used twice: the search scores candidates with it
+  \draw[flow, draw=predict, dashed] (wm.south) -- ++(0,-7mm) -| node[lab, pos=.25, below, text=predict] {scores every candidate plan} (search.south);
+  % the actions loop back: the agent knows what it commanded, so the hand needs no perception
+  \draw[flow] (act.south) -- ++(0,-16mm) -| node[lab, pos=.25, below] {its own commands, as hand points (forward kinematics)} ($(wm.west)+(-12mm,0)$) -- (wm.west);
+\end{tikzpicture}

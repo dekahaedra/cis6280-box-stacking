@@ -1,0 +1,64 @@
+% Every value read from the code on 2026-12-13.
+
+\section{Settings}
+\label{app:settings}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Settings of the agent as evaluated. One control step is 0.1~s.}
+\label{tab:hyper}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Part & Setting & Value \\
+\midrule
+Environment & Action scale $\delta$ per step & 1.5~cm wrist, 0.15~rad fingers \\
+ & Frames & $128 \times 128$ px, 2 cameras, every 5 steps \\
+ & Episode length & 1{,}795 steps \\
+\midrule
+World model & Blocks, width, heads & 6, 384, 12 \\
+ & Attention span per block (steps) & 3, 3, 3, 2, 2, 2 \\
+ & History $C$ & 10 steps \\
+ & Hand points per step & 22 (5 fingertip pads, 17 link centres) \\
+ & Rollout step, 256 candidates & 3.4~ms (RTX~5090) \\
+\midrule
+Training, all stages & Optimiser, weight decay, gradient clip & AdamW, 0, 1.0 \\
+ & Batch & up to 16{,}384 steps, whole clips \\
+ & Clip & 3 steps before first contact to 5 after the last \\
+ & Loss & smooth-L1 ($\beta = 0.1$) + rotation angle \\
+Stage 1 & Data, steps, learning rate & 16 course shards, 60{,}000, $10^{-3} \to 10^{-4}$ \\
+Stage 2 & Steps, learning rate & 4{,}000, $10^{-4} \to 10^{-5}$ \\
+ & Rollout loss & 64 steps, squared; steps drifted over 10~cm unsupervised \\
+Stage 3 & Data & course shards 0, 1 + own episodes on 3{,}000 training scenes \\
+ & Steps, learning rate & 5{,}000, $10^{-4} \to 10^{-5}$ \\
+ & Own episodes: grip closure offset & uniform in $[-0.3, 0.6]$ per attempt \\
+ & Own episodes: wrist offset & normal, std 8, 8, 10~mm per attempt \\
+\midrule
+Vision model & Box-colour mask & saturation $> 0.5$, value $> 0.4$, hue within 0.06 \\
+ & Search, tracking & 128 samples, 12 iterations, 16 elites \\
+ & Search, first frame & 256 samples, 30 iterations, 24 elites \\
+ & Search width & 3 std of the filter, std clipped to 2~mm--2.5~cm; yaw std 6$^\circ$ \\
+ & Image crop per box and camera & $64 \times 64$ px \\
+ & Heights, footprints & 55 or 85~mm (snapped); footprint as fitted, 48--62~mm \\
+\midrule
+Kalman filter & Measurement interval & 10 steps \\
+ & Process noise per step & $(2~\text{mm})^2$ within 3~cm of the hand, $(0.05~\text{mm})^2$ otherwise \\
+ & Measurement noise & $(2~\text{mm})^2 \times$ box pixels / visible pixels \\
+ & Measurement accepted if & overlap $\ge 0.6$ and $\ge 20$ visible px \\
+ & Variance floor & $(1.5~\text{mm})^2$ \\
+ & Box held if & thumb pad within box width + 2~cm of another fingertip pad \\
+ & Recovery after & 3 rejected measurements \\
+\midrule
+Planner & Horizon $H$, steps executed $K$ & 80, 20 \\
+ & Candidates, iterations, elites & 256, 1, 10\% (mean executed) \\
+ & Searched offsets & wrist $x, y, z$ and grip closure at 3 knots (12 numbers) \\
+ & Sampling std & 8, 8, 10~mm; 0.15 of the closure \\
+ & Noise shared between knots & 0.5 of the variance \\
+ & Cost weights & position 1 per cm, tilt 1 per 10$^\circ$, offsets 0.1 \\
+ & Finger closing time & 25 steps \\
+ & Regrasp if held-box offset changes by & more than 6~cm \\
+ & Attempts per box & 3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

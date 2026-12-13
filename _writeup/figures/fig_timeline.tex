@@ -1,0 +1,82 @@
+% Figure 2 (schematic, not data): one pick-and-place on a shared time axis.
+% x: 1 unit = 1 s (10 control steps). Phases: reach 0-4, grasp 4-7.5, carry 7.5-13, place 13-17, retreat 17-20.
+% Style rules: labels are short noun phrases in sentence case; symbols are those of the text (K, H, sigma);
+% explanation lives in the caption, not in the figure.
+\begin{tikzpicture}[x=6.6mm, y=1mm, font=\footnotesize, >={Stealth[length=1.6mm]},
+    row/.style={anchor=east, text=ink, align=right, font=\footnotesize},
+    inbar/.style={font=\scriptsize},
+    off/.style={font=\scriptsize, text=muted},
+    small/.style={font=\scriptsize, text=muted}]
+
+  % phase boundaries, behind everything
+  \begin{scope}[on background layer]
+    \foreach \t in {4,7.5,13,17}
+      \draw[band, line width=.5pt, dash pattern=on 1.5pt off 1.5pt] (\t,-6) -- (\t,70);
+  \end{scope}
+
+  % ---- script phase
+  \foreach \a/\b/\name in {0/4/Reach, 4/7.5/Grasp, 7.5/13/Carry, 13/17/Place, 17/20/Retreat} {
+    \draw[muted, line width=.4pt, fill=band!45] (\a,70) rectangle (\b,76);
+    \node[inbar] at ({(\a+\b)/2},73) {\name};
+  }
+  \node[row] at (-.4,73) {Script phase};
+
+  % ---- the two sources of the state estimate, in one frame.
+  % Vision measures throughout: sharply while the box is in full view, more noisily while the hand hides part of it.
+  % The world model predicts the box while it is held. While the box is held BOTH are at work (see the lane below).
+  \fill[see!75] (0,59.5) rectangle (5.4,64.5);
+  \fill[see!35] (5.4,59.5) rectangle (15.2,64.5);
+  \fill[see!75] (15.2,59.5) rectangle (20,64.5);
+  \fill[predict!75] (5.4,54.5) rectangle (15.2,59.5);
+  \draw[muted, line width=.4pt] (0,54.5) rectangle (20,64.5);
+  \draw[muted, line width=.3pt] (0,59.5) -- (20,59.5);
+  \node[inbar, text=white] at (2.7,62) {full view};
+  \node[inbar] at (10.3,62) {partial view: hand in front, noisier measurement};
+  \node[inbar, text=white] at (17.6,62) {full view};
+  \node[off] at (2.7,57) {box at rest};
+  \node[inbar, text=white] at (10.3,57) {predicts the held box};
+  \node[off] at (17.6,57) {box at rest};
+  \node[row] at (-.4,62) {Vision model};
+  \node[row] at (-.4,57) {World model};
+
+  % ---- uncertainty of the estimate (sketch): it rises under the world model's prediction (orange) and falls at each
+  % vision measurement (blue), so the colours of the two tracks above reappear here
+  \draw[muted, line width=.4pt, ->] (0,32) -- (0,45.5);
+  \draw[muted, line width=.4pt] (0,32) -- (20,32);
+  \draw[see, line width=.9pt] (0,36) -- (1,33.5) -- (5.4,33.5);
+  \draw[predict, line width=.9pt] (5.4,33.5) -- (6,41.5);
+  \foreach \t in {6,7,...,14} {
+    \draw[see, line width=.9pt] (\t,41.5) -- (\t,37.5);
+    \draw[predict, line width=.9pt] (\t,37.5) -- (\t+1,41.5);
+  }
+  \draw[see, line width=.9pt] (15,41.5) -- (15,37.5) -- (16,34.5) -- (17,33.5) -- (20,33.5);
+  \node[small, anchor=south west] at (.1,42.6) {$\sigma$};
+  \node[row] at (-.4,37.5) {State uncertainty};
+  \draw[predict, line width=.9pt] (16.6,44.2) -- (17.4,44.2);
+  \node[small, anchor=west] at (17.5,44.2) {prediction};
+  \draw[see, line width=.9pt] (16.6,40.9) -- (17.4,40.9);
+  \node[small, anchor=west] at (17.5,40.9) {measurement};
+
+  % ---- planning: one search every K steps over a horizon of H steps, until the box is released
+  \draw[muted, line width=.4pt, dash pattern=on 2pt off 1.5pt, fill=band!30] (15.5,-2.2) rectangle (20,19.6);
+  \node[off, align=center] at (17.75,8.7) {script only\\(box released)};
+  \foreach \k in {0,1,...,7} {
+    \pgfmathsetmacro{\tstart}{2*\k}
+    \pgfmathsetmacro{\tstop}{min(\tstart+8,15.5)}
+    \pgfmathsetmacro{\texec}{min(\tstart+2,15.5)}
+    \pgfmathsetmacro{\yrow}{18-2.7*\k}
+    \fill[decide!30] (\tstart,\yrow-.8) rectangle (\tstop,\yrow+.8);
+    \fill[decide] (\tstart,\yrow-.8) rectangle (\texec,\yrow+.8);
+  }
+  \node[row] at (-.4,8.7) {Planning};
+  % legend of the planning lane
+  \fill[decide] (.3,3.2) rectangle (1.3,4.8);
+  \node[small, anchor=west] at (1.4,4) {executed, $K$};
+  \fill[decide!30] (.3,-.4) rectangle (1.3,1.2);
+  \node[small, anchor=west] at (1.4,.4) {scored, $H$};
+
+  % ---- time axis
+  \draw[muted, line width=.4pt, ->] (0,-6) -- (20.7,-6);
+  \foreach \t in {0,5,10,15,20} { \draw[muted, line width=.4pt] (\t,-6) -- (\t,-7.4); \node[small] at (\t,-10.2) {\t}; }
+  \node[small, anchor=west] at (20.8,-6) {Time (s)};
+\end{tikzpicture}

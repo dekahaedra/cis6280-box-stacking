@@ -1,0 +1,229 @@
+{
+ "code": "9540172640099ac764e3eeca52d09265dbb018fb",
+ "kind": "df",
+ "policy": "course/replan_h80_k20_i1_ft3.agent",
+ "world_model": null,
+ "config": {},
+ "split": "val",
+ "goals": null,
+ "sample_seed": 2,
+ "seeds": [
+  101574,
+  101697
+ ],
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "terminate_on_ground": false
+ },
+ "summary": {
+  "episodes": 10,
+  "success": 0.7,
+  "reached": {
+   "placed>=1": 1.0,
+   "placed>=2": 1.0,
+   "placed>=3": 1.0,
+   "placed>=4": 0.8
+  },
+  "max_placed_hist": {
+   "3": 2,
+   "4": 8
+  },
+  "grasped": 1.0,
+  "lifted": 1.0,
+  "mean_steps_success": 1471.857142857143,
+  "ground_fall_episodes": 0.1,
+  "mean_max_placed": 3.8
+ },
+ "wall_s": 1259.5,
+ "episodes": [
+  {
+   "scene_seed": 101574,
+   "success": true,
+   "steps": 1472,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 305,
+   "ground_falls": 0,
+   "grasp_steps": 813,
+   "lifted_steps": 662,
+   "stage_steps": [
+    305,
+    615,
+    1014,
+    1456
+   ],
+   "agent_s": 118.5,
+   "seconds": 125.0
+  },
+  {
+   "scene_seed": 101585,
+   "success": true,
+   "steps": 1460,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 274,
+   "ground_falls": 0,
+   "grasp_steps": 844,
+   "lifted_steps": 687,
+   "stage_steps": [
+    274,
+    645,
+    1054,
+    1446
+   ],
+   "agent_s": 116.4,
+   "seconds": 122.9
+  },
+  {
+   "scene_seed": 101593,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "final_count": 0,
+   "first_placement_step": 262,
+   "ground_falls": 1,
+   "grasp_steps": 991,
+   "lifted_steps": 764,
+   "stage_steps": [
+    262,
+    635,
+    994
+   ],
+   "agent_s": 141.8,
+   "seconds": 149.4
+  },
+  {
+   "scene_seed": 101606,
+   "success": true,
+   "steps": 1445,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 264,
+   "ground_falls": 0,
+   "grasp_steps": 834,
+   "lifted_steps": 675,
+   "stage_steps": [
+    264,
+    646,
+    1006,
+    1436
+   ],
+   "agent_s": 119.5,
+   "seconds": 125.5
+  },
+  {
+   "scene_seed": 101634,
+   "success": true,
+   "steps": 1456,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 321,
+   "ground_falls": 0,
+   "grasp_steps": 827,
+   "lifted_steps": 666,
+   "stage_steps": [
+    321,
+    705,
+    1066,
+    1447
+   ],
+   "agent_s": 117.4,
+   "seconds": 123.9
+  },
+  {
+   "scene_seed": 101647,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "final_count": 3,
+   "first_placement_step": 334,
+   "ground_falls": 0,
+   "grasp_steps": 698,
+   "lifted_steps": 538,
+   "stage_steps": [
+    334,
+    669,
+    1021
+   ],
+   "agent_s": 104.3,
+   "seconds": 110.5
+  },
+  {
+   "scene_seed": 101663,
+   "success": true,
+   "steps": 1499,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 292,
+   "ground_falls": 0,
+   "grasp_steps": 837,
+   "lifted_steps": 660,
+   "stage_steps": [
+    292,
+    689,
+    1075,
+    1490
+   ],
+   "agent_s": 118.0,
+   "seconds": 124.6
+  },
+  {
+   "scene_seed": 101682,
+   "success": true,
+   "steps": 1485,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 295,
+   "ground_falls": 0,
+   "grasp_steps": 846,
+   "lifted_steps": 678,
+   "stage_steps": [
+    295,
+    686,
+    1040,
+    1476
+   ],
+   "agent_s": 120.2,
+   "seconds": 126.7
+  },
+  {
+   "scene_seed": 101691,
+   "success": true,
+   "steps": 1486,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 870,
+   "lifted_steps": 681,
+   "stage_steps": [
+    283,
+    607,
+    1037,
+    1456
+   ],
+   "agent_s": 118.2,
+   "seconds": 124.8
+  },
+  {
+   "scene_seed": 101697,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "final_count": 3,
+   "first_placement_step": 261,
+   "ground_falls": 0,
+   "grasp_steps": 828,
+   "lifted_steps": 668,
+   "stage_steps": [
+    261,
+    660,
+    1019,
+    1425
+   ],
+   "agent_s": 116.7,
+   "seconds": 123.7
+  }
+ ]
+}

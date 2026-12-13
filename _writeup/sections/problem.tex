@@ -1,0 +1,24 @@
+% First draft.
+
+\paragraph{Problem.}
+A 22-joint hand on a wrist that translates along three axes has to stack four boxes into one tower inside a goal zone.
+The boxes differ per scene: footprints of 50, 55 or 60~mm, heights of 55 or 85~mm, three materials. The agent sees two
+fixed cameras at $128 \times 128$ pixels once every 5 control steps (10~Hz control) and returns the next 5 actions, each
+25 increments to the hand's joint targets. An episode lasts 1{,}795 steps, and its score is the largest number of boxes
+that stand in one tower in the goal zone with the hand away, so 4 at best. The course baselines are a
+diffusion-forcing policy~\cite{chen2024diffusionforcing} on the latents of a learned image world model, which stacks
+1.27 boxes on average, and the same policy with a planner that ranks its samples with that world model, 1.41.
+
+\paragraph{Hypothesis.}
+Both baselines ask learned components to recover everything from pixels: where the boxes are, how to reach them, how
+to hold them. We hypothesise that almost none of this needs learning. Where the boxes are is geometry that two
+calibrated cameras determine; how to pick and place is a procedure that fits in a short program; and the hand's own
+pose is known, because the agent commanded it. What is left is contact: whether a given grip holds a given box and how
+the box then moves with the hand. \emph{An agent that learns only this, as a small world model over box poses, and does
+everything else with classical tools, should stack far more boxes than one that learns end to end from images.}
+
+\paragraph{What would count against it.}
+The hypothesis has two halves, and each can fail. The classical parts could be too weak to carry the task, which would
+show as a low score even when the learned model is given true state. Or the learned model could be unnecessary, which
+would show as no loss when it is removed. We test the first with the official benchmark and the second by removing the
+world model from the planner and from the state estimate.

@@ -1,0 +1,218 @@
+% First draft of the prose. Settings live in the appendix table (sections/appendix.tex), read from the code on 2026-12-13.
+% Rubric for this section: precise enough to reimplement; report privileged state, scripted controllers, extra data.
+
+We now present our agent. It estimates the pose of every box from the two camera images, predicts how the box in the
+hand will move under its own commands with a learned world model, and acts with a scripted pick-and-place whose grasp
+is refined by a small sampling-based search on that model (Fig.~\ref{fig:system}). Only the world model is learned;
+the vision model, the filter that joins the two, the script and the search are classical.
+We first fix the notation and the interfaces between the parts (\S\ref{sec:framework}), then describe each part and how
+they run together (\S\ref{sec:model}), then how the world model is trained (\S\ref{sec:training}). All settings are
+listed in Table~\ref{tab:hyper} of the appendix.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/fig_system}}
+  \caption{\textbf{The agent's loop.} The only input is the pair of camera images and the only output is the next
+  actions. A vision model measures box poses and a learned world model predicts them; a Kalman filter per box combines
+  the two and feeds its estimate back to both. A script proposes the hand's path for the next box and a search, scored
+  by the same world model, refines it. Blue: what the agent sees. Orange: what it predicts. Green: what it decides.}
+  \label{fig:system}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Framework}
+\label{sec:framework}
+
+\paragraph{State, commands and observations.}
+The scene holds four boxes. Formally, let
+\begin{align}
+  s_t &= \{(x_t^i,\, R_t^i,\, \ell^i)\}_{i=1}^{4} && \text{box centre, rotation, side lengths} \\
+  u_t &\in \mathbb{R}^{25} && \text{commanded joint targets: 3 wrist, 22 finger} \\
+  h_t &= \fn{ForwardKinematics}(u_t) \in \mathbb{R}^{22\times 3} && \text{commanded hand points} \\
+  o_t &\in \{0,\dots,255\}^{2\times128\times128\times3} && \text{two camera images, every 5 steps}
+\end{align}
+denote the state of the boxes, the joint targets of the hand, the hand points and the observation at control step $t$.
+The environment integrates each action into the targets, so the agent, which issues every action itself, knows $u_t$
+exactly and never has to perceive its own hand. The hand points are the five fingertip pads and the centres of 17
+links, placed by the forward kinematics of the robot model~\cite{todorov2012mujoco} at the targets. They describe where
+the hand was \emph{commanded} to be, not where contact let it go.
+
+\paragraph{The world model as a one-step map.}
+The world model predicts the next pose of one box $i$ from a short history of its poses, the other boxes
+$s^{\neg i}$, and the hand points, including those of the command about to be executed:
+\begin{align}
+  \hat{s}^{\,i}_{t+1} &= \fn{WorldModel}_\theta\big(s^{i}_{t-C+1:t},\; s^{\neg i}_{t},\; h_{t-C+1:t+1}\big)
+      && \text{training: true history} \label{eq:wm-train} \\
+  \hat{s}^{\,i}_{t+k+1} &= \fn{WorldModel}_\theta\big(\hat{s}^{\,i}_{t+k-C+1:t+k},\; s^{\neg i}_{t},\; h_{t+k-C+1:t+k+1}\big)
+      && \text{rollout: } k=0,\dots,H-1 \label{eq:wm-rollout}
+\end{align}
+At training time (Eq.~\ref{eq:wm-train}) the history of $C$ steps is the true one. In a rollout
+(Eq.~\ref{eq:wm-rollout}) the model reads its own predictions, and the other boxes are held at their last pose.
+Because the model reads $h$ and $h$ follows from $u$ alone, a candidate sequence of commands can be scored without
+simulating the hand: forward kinematics, then $H$ applications of Eq.~\ref{eq:wm-rollout}.
+
+\paragraph{Estimates.}
+True states exist only at training time. At test time the agent holds an estimate $\bar{s}_t$, with a variance on each
+box's position, and every $s$ on the right-hand sides above is replaced by $\bar{s}$. The estimate is produced by the
+vision model and the filter and consumed by the planner, all defined next.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Model}
+\label{sec:model}
+
+The design follows one rule: learn only what cannot be written down. Where the boxes are is a geometric question that
+two calibrated cameras answer; how a pick-and-place goes is a procedure; which grip holds a given box, and how the box
+then moves with the hand, is contact, and that is what the world model learns.
+
+\paragraph{World model.}
+Our model is a small causal transformer~\cite{vaswani2017attention,radford2019gpt2} in the style of neural robot
+dynamics~\cite{xu2025nerd}, applied to a manipulated object instead of a robot. Each step is one token, expressed
+in the box's own frame at that step, so that the prediction does not depend on where the box is on the table. The token
+holds the box's last pose increment, the box corners, gravity, the hand points before and after the step, the height of
+every box corner above the table, the corners of the three other boxes, and contact candidates (signed distance,
+point and normal) for hand--box, box--table and box--box pairs. As in NeRD, the contact candidates are computed
+analytically, here from the commanded hand points and the box shapes, and the network only learns what follows from
+them. Every input is divided by its root-mean-square value over the training set.
+Each block attends over a short band of past steps with rotary position embeddings~\cite{su2021roformer}, which
+bounds the history and lets a rollout reuse cached keys and values, embedding one new token per
+step~\cite{ataei2026flashnerd}. A linear head outputs the normalised pose increment in the box frame: a position
+increment and a 6-d rotation increment~\cite{zhou2019continuity}.
+
+\paragraph{Vision model.}
+The vision model measures box poses by fitting silhouettes. For each box it finds the pose whose projection best
+overlaps the pixels of that box's colour in both cameras:
+\begin{equation}
+  z^i_t \;=\; \fn{VisionModel}\big(o_t,\, u_t,\, \bar{s}_t\big)^i
+        \;=\; \arg\max_{x,\,\psi}\; \mathrm{IoU}\Big(\Pi\big(x, \psi, \ell^i\big),\; M^i(o_t)\ \Big|\ U^i(o_t, u_t, \bar{s}_t)\Big),
+  \label{eq:vision}
+\end{equation}
+where $x$ is the box centre, $\psi$ its yaw, $\Pi$ the silhouette of the box in the two calibrated cameras (a ray--box
+test per pixel), and $M^i$ the mask of bright, saturated pixels with the hue of box $i$. $U^i$ is the set of pixels
+that could hide the box and are left out of the overlap: the hand's own silhouette, rendered from the commanded targets
+$u_t$, pixels of other colours, and the predicted silhouette of a second box of the same colour (a scene has four
+boxes but three colours, so boxes are told apart by position). We maximise Eq.~\ref{eq:vision} with the cross-entropy
+method~\cite{rubinstein1999cross} for all boxes at once on the GPU, searching only within the uncertainty of the
+filter's prediction.
+On the first frame there is no prediction. The search then starts from the centroid of each colour blob and also fits
+the size: a square footprint and a height, snapped to the task's two heights, with one box kept per start place of the
+task.\footnote{An earlier version of the fitter was written as Warp kernels~\cite{macklin2022warp}; the agent uses a
+batched PyTorch implementation of the same test.}
+
+\paragraph{Planner.}
+The planner is a program plus a search. The program, a hand-written script in the spirit of code as
+policies~\cite{liang2023code}, turns the estimated state into joint targets for the next pick-and-place:
+\begin{align}
+  u^{\mathrm{script}}_{t+1:t+H} &= \fn{Script}\big(\bar{s}_t,\; i\big) && \text{scripted joint targets for box } i \\
+  u_{t+1:t+H} &= u^{\mathrm{script}}_{t+1:t+H} + \fn{CEM}\big(\fn{WorldModel}_\theta,\; \bar{s}^{\,i}_t,\; u^{\mathrm{script}}_{t+1:t+H}\big) && \text{refined joint targets}
+\end{align}
+The script picks the next box $i$ (the widest footprint first, then the shortest, so that every box rests on one at
+least as wide), finds the tower from the estimated poses, and moves through fixed phases: approach, descend, close,
+lift, transport, align, lower, release, retreat. It uses one open and one closed hand shape for every box. The
+placement is computed, not searched: when the box hangs over the tower, the wrist target is set so that the box, at its
+estimated offset from the wrist, comes down centred on the box below.
+
+What the script cannot know is how to hold a particular box, and this is all the search decides. A candidate $\phi$ is
+an offset to the script's wrist position and to its grip closure, given at a few knots over the horizon and
+interpolated linearly. Each candidate is rolled out with Eq.~\ref{eq:wm-rollout} and scored by
+\begin{equation}
+  J(\phi) \;=\; \frac{1}{H}\sum_{k=1}^{H}\Big( \big\|\hat{x}^{\,i}_{t+k} - x^{\mathrm{ref}}_{t+k}\big\| \;+\; \lambda_{\mathrm{tilt}}\,\mathrm{tilt}\big(\hat{R}^{\,i}_{t+k}\big) \Big) \;+\; \lambda_{\phi}\,\big\|\phi / \sigma_\phi\big\|^2 ,
+  \label{eq:cost}
+\end{equation}
+where $x^{\mathrm{ref}}$ is where the box should be: at rest until the lift, moving with the candidate's own wrist
+while carried, and at the target after the release. A grip that would let the box slip therefore costs more, because
+the predicted box falls behind the hand. We sample candidates around the previous solution, keep the best, and execute
+their mean, as in sampling-based model-predictive control~\cite{chua2018pets}. We run a single cross-entropy iteration
+per search; the solution is refined across successive searches, each warm-started from the last, instead of within one.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/fig_timeline}}
+  \caption{\textbf{One pick-and-place over time} (schematic). \emph{Vision model}: measures the box throughout, with
+  a full view while the box rests and a partial, noisier view while the hand is in front of it. \emph{World model}:
+  predicts the box while it is held. \emph{State uncertainty}: while the box is held the two work together: the
+  standard deviation $\sigma$ of the estimate rises under the world model's prediction (orange) and falls at each
+  vision measurement (blue). \emph{Planning}: each bar is one search over a horizon of $H$ steps, of which the first
+  $K$ are executed. Searches concern the held box, so they stop at its release, after which the script alone retreats
+  the hand.}
+  \label{fig:timeline}
+\end{figure}
+
+\paragraph{Integration.}
+Algorithm~\ref{alg:loop} gives the full loop. The vision model and the world model are joined by a standard Kalman
+filter~\cite{kalman1960new} per box, on the box's position:
+\begin{equation}
+  \bar{s}_{t+1} \;=\; \fn{KalmanFilter}\big(\bar{s}_t,\; \hat{s}^{\,i}_{t+1},\; z_{t+1}\big).
+\end{equation}
+Its prediction is the world model's output $\hat{s}^{\,i}$ for the one box held between the fingertips of a closed
+hand; every other box is predicted to stay where it is. Its measurement is the vision model's $z$, used only when the
+fitted silhouette overlaps the image well and enough of the box is visible, with a measurement noise that grows as
+more of the box is hidden. The process noise is larger for a box near the hand. The orientation is not filtered: it is
+the world model's while a box is held and the measured yaw while it rests. A box whose measurement is rejected several
+times in a row is searched for again, standing on the table or on another box.
+The filter feeds back to both models (Fig.~\ref{fig:system}): its uncertainty bounds the vision model's search, and its
+recent estimates are the world model's history.
+
+The two models complement each other (Fig.~\ref{fig:timeline}). A box at rest is in full view and trivially
+predicted, so the vision model alone determines it. A box in the hand is partly hidden by the fingers: the vision
+model still measures it, but less of it and less often, and between those measurements the world model carries the
+estimate forward. The offset of the held box from the wrist, which the placement needs, is therefore a prediction
+corrected by partial views.
+Planning runs in a receding horizon~\cite{mayne1988receding}: every $K$ steps the script is recomputed from the
+current estimate, one search is run over the next $H$ steps, and $K$ steps are executed. The horizon has to span the
+time from the choice of a grip to its consequence: the grip is chosen while the fingers close, and only the lift that
+follows shows whether it holds. Recomputing the script from the estimate is also what makes the agent retry: if the
+held box's offset from the wrist departs too far from its value at the grasp, the script opens the hand, goes up and
+picks the box again.
+
+\input{figures/alg_loop}
+
+Three details complete the description. A frame arrives every 5 steps and every second one is measured. The world
+model is applied to the held box in one rollout per measurement interval, and the box rides on the commanded wrist in
+between. No search is run while the open hand only travels, or after the fingers have opened, where the script is
+executed as it is.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Training}
+\label{sec:training}
+
+\paragraph{Dataset design.}
+The world model is trained on poses, not images. Its first source is the course dataset, recorded in the course's
+MuJoCo simulator~\cite{todorov2012mujoco} with the course's scripted controller under action noise and split by scene
+into training, validation and test scenes. Most of an episode is a static scene, so we train on clips: stretches in
+which the hand acts on a box, with the box the hand presses hardest as the predicted one.
+The second source is our own. A model trained on the course data alone approves grasps that fail, because the course
+controller's grasps almost always hold. We therefore ran our script, without search, on 3{,}000 training scenes with a
+random wrist offset and a random grip closure for every grasp attempt, and on 1{,}000 of them with offsets that also
+wander during the attempt, as the candidates of the search do. These episodes contain many failed grasps and the
+regrasps that follow.
+
+\paragraph{Multi-stage world-model training.}
+We train in three stages with AdamW~\cite{loshchilov2019adamw} and a linearly decaying learning rate.
+\emph{Stage 1}: teacher forcing on the course data. One causal pass over a clip supervises the next step at every step
+(Eq.~\ref{eq:wm-train}), with a smooth-L1 loss~\cite{girshick2015fast} on the normalised position and rotation
+increments plus a rotation-angle term.
+\emph{Stage 2}: a short fine-tune that adds a loss on the model's own multi-step rollouts (Eq.~\ref{eq:wm-rollout}),
+so that it learns to read its own predictions~\cite{bengio2015scheduled}.
+\emph{Stage 3}: the stage 2 recipe on course data mixed with our own episodes, which teaches the model what a grip
+that is too loose or off-centre does.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\subsection{Privileged state, scripted controllers and extra data}
+
+\paragraph{At test time} the agent receives the camera frames and the episode seed, which it uses only to seed its
+random number generators. It holds no simulator and reads no simulator state. It does use fixed knowledge of the task,
+identical for every scene: the camera calibration, a kinematic model of the hand (for the hand points and the hand's
+silhouette; no physics is stepped), the box shapes (square footprints, two heights), the four places where boxes
+start, the position of the goal, and the height and hand pose the wrist starts in. The wrist's start position differs
+between scenes and is estimated from the first frame.
+
+\paragraph{At training time} the world model is supervised with true box poses from the simulator.
+
+\paragraph{Scripted controllers.} Our script is part of the agent. The course's scripted controller is not run by the
+agent, but we take from the course's assets the open and closed hand shape (the calibration profile for 55~mm boxes,
+used for every box) and the wrist speed limits and dwell times of the course controller's phases. The course dataset
+is itself made of noisy runs of that controller.
+
+\paragraph{Extra data.} The episodes of our own script described in \S\ref{sec:training}, collected in the course
+simulator on training scenes only. Because the world model is our own and was trained by us, we report on the Training
+track.

@@ -1,0 +1,230 @@
+{
+ "code": "9540172640099ac764e3eeca52d09265dbb018fb",
+ "kind": "df",
+ "policy": "course/replan_h80_k20_i1_ft3.agent",
+ "world_model": null,
+ "config": {},
+ "split": "val",
+ "goals": null,
+ "sample_seed": 2,
+ "seeds": [
+  100395,
+  100463
+ ],
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "terminate_on_ground": false
+ },
+ "summary": {
+  "episodes": 10,
+  "success": 0.9,
+  "reached": {
+   "placed>=1": 1.0,
+   "placed>=2": 1.0,
+   "placed>=3": 1.0,
+   "placed>=4": 0.9
+  },
+  "max_placed_hist": {
+   "3": 1,
+   "4": 9
+  },
+  "grasped": 1.0,
+  "lifted": 1.0,
+  "mean_steps_success": 1498.5555555555557,
+  "ground_fall_episodes": 0.0,
+  "mean_max_placed": 3.9
+ },
+ "wall_s": 1270.9,
+ "episodes": [
+  {
+   "scene_seed": 100395,
+   "success": true,
+   "steps": 1447,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 834,
+   "lifted_steps": 668,
+   "stage_steps": [
+    317,
+    625,
+    1055,
+    1438
+   ],
+   "agent_s": 116.7,
+   "seconds": 123.4
+  },
+  {
+   "scene_seed": 100413,
+   "success": true,
+   "steps": 1508,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 875,
+   "lifted_steps": 700,
+   "stage_steps": [
+    304,
+    689,
+    1056,
+    1499
+   ],
+   "agent_s": 123.4,
+   "seconds": 129.7
+  },
+  {
+   "scene_seed": 100415,
+   "success": true,
+   "steps": 1690,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 310,
+   "ground_falls": 0,
+   "grasp_steps": 919,
+   "lifted_steps": 716,
+   "stage_steps": [
+    310,
+    631,
+    989,
+    1672
+   ],
+   "agent_s": 133.6,
+   "seconds": 140.5
+  },
+  {
+   "scene_seed": 100434,
+   "success": true,
+   "steps": 1474,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 335,
+   "ground_falls": 0,
+   "grasp_steps": 860,
+   "lifted_steps": 680,
+   "stage_steps": [
+    335,
+    664,
+    1075,
+    1461
+   ],
+   "agent_s": 119.3,
+   "seconds": 125.7
+  },
+  {
+   "scene_seed": 100436,
+   "success": true,
+   "steps": 1492,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 281,
+   "ground_falls": 0,
+   "grasp_steps": 868,
+   "lifted_steps": 679,
+   "stage_steps": [
+    281,
+    692,
+    1090,
+    1483
+   ],
+   "agent_s": 120.2,
+   "seconds": 126.8
+  },
+  {
+   "scene_seed": 100443,
+   "success": true,
+   "steps": 1489,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 296,
+   "ground_falls": 0,
+   "grasp_steps": 875,
+   "lifted_steps": 690,
+   "stage_steps": [
+    296,
+    645,
+    1047,
+    1480
+   ],
+   "agent_s": 120.9,
+   "seconds": 127.4
+  },
+  {
+   "scene_seed": 100448,
+   "success": true,
+   "steps": 1488,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 335,
+   "ground_falls": 0,
+   "grasp_steps": 865,
+   "lifted_steps": 705,
+   "stage_steps": [
+    335,
+    691,
+    1091,
+    1479
+   ],
+   "agent_s": 120.2,
+   "seconds": 126.7
+  },
+  {
+   "scene_seed": 100449,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "final_count": 2,
+   "first_placement_step": 331,
+   "ground_falls": 0,
+   "grasp_steps": 861,
+   "lifted_steps": 684,
+   "stage_steps": [
+    331,
+    662,
+    1040
+   ],
+   "agent_s": 116.6,
+   "seconds": 123.5
+  },
+  {
+   "scene_seed": 100450,
+   "success": true,
+   "steps": 1465,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 293,
+   "ground_falls": 0,
+   "grasp_steps": 834,
+   "lifted_steps": 671,
+   "stage_steps": [
+    293,
+    607,
+    1015,
+    1454
+   ],
+   "agent_s": 117.7,
+   "seconds": 123.9
+  },
+  {
+   "scene_seed": 100463,
+   "success": true,
+   "steps": 1434,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 839,
+   "lifted_steps": 667,
+   "stage_steps": [
+    306,
+    639,
+    981,
+    1425
+   ],
+   "agent_s": 113.9,
+   "seconds": 120.5
+  }
+ ]
+}

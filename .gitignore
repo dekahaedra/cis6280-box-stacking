@@ -1,0 +1,26 @@
+# the course repository (cloned by setup.sh)
+third_party/
+
+# Python
+.venv
+__pycache__/
+*.py[oc]
+
+# run outputs
+results/run*/
+*.npz
+*.rrd
+*.mp4
+
+# LaTeX build products
+_writeup/_preview/
+_writeup/*.aux
+_writeup/*.bbl
+_writeup/*.blg
+_writeup/*.fdb_latexmk
+_writeup/*.fls
+_writeup/*.log
+_writeup/*.out
+_writeup/build.log
+submission.txt
+_writeup/main.pdf

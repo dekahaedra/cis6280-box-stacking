@@ -1,0 +1,230 @@
+{
+ "code": "9540172640099ac764e3eeca52d09265dbb018fb",
+ "kind": "df",
+ "policy": "course/replan_h80_k20_i1_ft3.agent",
+ "world_model": null,
+ "config": {},
+ "split": "val",
+ "goals": null,
+ "sample_seed": 3,
+ "seeds": [
+  100749,
+  100883
+ ],
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "terminate_on_ground": false
+ },
+ "summary": {
+  "episodes": 10,
+  "success": 0.8,
+  "reached": {
+   "placed>=1": 1.0,
+   "placed>=2": 1.0,
+   "placed>=3": 1.0,
+   "placed>=4": 0.9
+  },
+  "max_placed_hist": {
+   "3": 1,
+   "4": 9
+  },
+  "grasped": 1.0,
+  "lifted": 1.0,
+  "mean_steps_success": 1475.125,
+  "ground_fall_episodes": 0.0,
+  "mean_max_placed": 3.9
+ },
+ "wall_s": 1256.5,
+ "episodes": [
+  {
+   "scene_seed": 100749,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "final_count": 3,
+   "first_placement_step": 323,
+   "ground_falls": 0,
+   "grasp_steps": 780,
+   "lifted_steps": 597,
+   "stage_steps": [
+    323,
+    715,
+    1053
+   ],
+   "agent_s": 108.3,
+   "seconds": 115.1
+  },
+  {
+   "scene_seed": 100757,
+   "success": true,
+   "steps": 1468,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 313,
+   "ground_falls": 0,
+   "grasp_steps": 830,
+   "lifted_steps": 661,
+   "stage_steps": [
+    313,
+    633,
+    1051,
+    1459
+   ],
+   "agent_s": 116.4,
+   "seconds": 122.8
+  },
+  {
+   "scene_seed": 100764,
+   "success": true,
+   "steps": 1464,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 325,
+   "ground_falls": 0,
+   "grasp_steps": 833,
+   "lifted_steps": 669,
+   "stage_steps": [
+    325,
+    650,
+    1014,
+    1455
+   ],
+   "agent_s": 118.5,
+   "seconds": 124.6
+  },
+  {
+   "scene_seed": 100768,
+   "success": true,
+   "steps": 1475,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 329,
+   "ground_falls": 0,
+   "grasp_steps": 849,
+   "lifted_steps": 688,
+   "stage_steps": [
+    329,
+    708,
+    1070,
+    1466
+   ],
+   "agent_s": 119.6,
+   "seconds": 126.2
+  },
+  {
+   "scene_seed": 100795,
+   "success": true,
+   "steps": 1506,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 861,
+   "lifted_steps": 692,
+   "stage_steps": [
+    282,
+    694,
+    1115,
+    1497
+   ],
+   "agent_s": 120.1,
+   "seconds": 126.6
+  },
+  {
+   "scene_seed": 100804,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "final_count": 0,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 844,
+   "lifted_steps": 664,
+   "stage_steps": [
+    300,
+    655,
+    1202,
+    1540
+   ],
+   "agent_s": 129.8,
+   "seconds": 136.8
+  },
+  {
+   "scene_seed": 100851,
+   "success": true,
+   "steps": 1465,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 287,
+   "ground_falls": 0,
+   "grasp_steps": 841,
+   "lifted_steps": 662,
+   "stage_steps": [
+    287,
+    609,
+    1010,
+    1456
+   ],
+   "agent_s": 118.4,
+   "seconds": 124.8
+  },
+  {
+   "scene_seed": 100857,
+   "success": true,
+   "steps": 1486,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 318,
+   "ground_falls": 0,
+   "grasp_steps": 865,
+   "lifted_steps": 695,
+   "stage_steps": [
+    318,
+    674,
+    1066,
+    1454
+   ],
+   "agent_s": 120.2,
+   "seconds": 126.5
+  },
+  {
+   "scene_seed": 100861,
+   "success": true,
+   "steps": 1467,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 297,
+   "ground_falls": 0,
+   "grasp_steps": 826,
+   "lifted_steps": 658,
+   "stage_steps": [
+    297,
+    677,
+    1030,
+    1458
+   ],
+   "agent_s": 119.4,
+   "seconds": 126.1
+  },
+  {
+   "scene_seed": 100883,
+   "success": true,
+   "steps": 1470,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 266,
+   "ground_falls": 0,
+   "grasp_steps": 884,
+   "lifted_steps": 696,
+   "stage_steps": [
+    266,
+    651,
+    1088,
+    1461
+   ],
+   "agent_s": 118.1,
+   "seconds": 124.4
+  }
+ ]
+}

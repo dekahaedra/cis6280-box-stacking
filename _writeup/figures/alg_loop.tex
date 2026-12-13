@@ -1,0 +1,25 @@
+% Pseudocode of the full loop (draft). Kept to the skeleton: the details live in the Integration paragraph.
+% Function names are those of the Framework equations (\fn). Superscript i = the one box being stacked; no superscript = all boxes.
+\begin{algorithm}[t]
+\caption{The agent's loop, one box at a time}
+\label{alg:loop}
+\begin{algorithmic}[1]
+\State $\bar{s} \gets \fn{VisionModel}(o_0)$ \Comment{all boxes}
+\For{each box $i$, widest first}
+  \Repeat
+    \Statex \hspace{3em}\textit{// plan, for box $i$}
+    \State $u^{\mathrm{script}} \gets \fn{Script}(\bar{s},\ i)$
+    \State $u \gets u^{\mathrm{script}} + \fn{CEM}\big(\fn{WorldModel}_\theta,\ \bar{s}^{\,i},\ u^{\mathrm{script}}\big)$
+    \Statex \hspace{3em}\textit{// act}
+    \For{each of the next $K$ steps}
+      \State execute action $u$
+      \State $\hat{s}^{\,i} \gets \fn{WorldModel}_\theta(\bar{s}^{\,i},\ u)$ \Comment{box $i$ only}
+      \If{a new frame $o$ arrived}
+        \State $z \gets \fn{VisionModel}(o,\ u,\ \bar{s})$ \Comment{all boxes}
+      \EndIf
+      \State $\bar{s} \gets \fn{KalmanFilter}(\bar{s},\ \hat{s}^{\,i},\ z)$
+    \EndFor
+  \Until{box $i$ stands on the tower}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
