@@ -1,8 +1,9 @@
 % Rubric: Writing (10). A code link and the command behind each number; an AI-use statement.
-\newcommand{\codecommit}{CODECOMMIT}% the frozen commit: filled in when the code is frozen
+\newcommand{\codecommit}{\todo{commit hash}}% the frozen commit: filled in when the code is frozen
 
-\paragraph{Code.} The code is at \url{https://github.com/dekahaedra/cis6280-box-stacking} (private; shared with the course
-staff), frozen at commit \texttt{\codecommit}. \texttt{README.md} gives the setup (\texttt{bash setup.sh})
+\paragraph{Code.} The code is in a private repository shared with the course staff,
+\url{https://github.com/dekahaedra/cis6280-box-stacking}, frozen at commit \codecommit.
+\texttt{README.md} gives the setup (\texttt{bash setup.sh})
 and lists what the agent uses at test time. The JSON reports that \texttt{evaluate.py} wrote for every official run are
 in \texttt{results/official/}. The test-time agent is the package \texttt{stack/}; \texttt{dev/} is the development
 harness that scores episodes from simulator state and is never imported by the agent
@@ -12,7 +13,7 @@ to the course staff on request; the checkpoints of all three training stages are
 \paragraph{Commands.} Every command runs from the repository root after \texttt{bash setup.sh}. The first three lines
 define the abbreviations used below.
 
-{\footnotesize
+{\scriptsize
 \begin{verbatim}
 export MUJOCO_GL=egl
 E="uv run python eval_course.py course/replan_h80_k20_i1_ft3.agent --kind df --target-count 4 \
@@ -60,6 +61,8 @@ report in \texttt{results/official/} gives its \texttt{S}. The two baseline scor
 published numbers; the baseline command above only measures its agent time, with the course's checkpoints and goal
 images downloaded as in the course README. Each \texttt{dev/run.py} call prints the mean boxes stacked, the share of
 scenes reaching all four, the mean standing at the end and the mean agent time, and writes them per episode to
-\texttt{results/dev/}.
+\texttt{results/dev/}. The two single-source rows of Experiment B were measured with the first version of the
+tracker; the repository holds the current one, so those two commands reproduce the comparison but not necessarily the
+exact values.
 
 \paragraph{AI-use statement.} \todo{which AI tools, for which parts, and how.}
