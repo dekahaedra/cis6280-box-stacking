@@ -1,0 +1,56 @@
+% Rubric: Analysis (10). Failure cases and what didn't work.
+% Failure counts: the 900 episodes of results/official/ (max_placed, final_count, ground_falls, steps per episode).
+% What did not work: the development result tables and notes.
+
+\paragraph{Failure cases.}
+The agent rarely fails outright; it loses the fourth box. Of the 900 official episodes, 676 reach four boxes, 201
+reach three and 23 reach fewer. The 201 episodes that stop at three divide into two cases. In 122 of them three boxes
+are still standing when the episode ends: the tower is sound, and the fourth box was not placed within the 1{,}795
+steps. The budget leaves little room for retries, since a successful episode takes a median of 1{,}467 steps. In the
+other 79 the tower has lost boxes by the end of the episode, and in 21 of these a box has fallen to the ground: the
+tower was disturbed after it had formed, during a later pick or placement.
+
+Most of this loss originates in the state estimate, not in the planner. With ground-truth poses the same planner
+stacks 4.00 boxes on the 30 held-out scenes and 3.88 on 100, against 3.73 with the Kalman filter on both, and fewer
+boxes remain standing at the end of an episode (3.60 against 3.93, Table~\ref{tab:exp-b}). Every placement inherits the
+filter's position error, whose median is 0.23~cm and whose 90th percentile is 0.52~cm, on boxes with footprints of 50
+to 60~mm.
+
+Failures depend only weakly on the scene. Of the 300 scenes, 147 reach four boxes with all three sampler seeds and 9
+with none; if episodes were independent at the pooled rate of 75.1\%, we would expect 127 and 5. The majority of
+failures are thus decided by the sampled candidates of an episode, not by the arrangement of the boxes.
+
+\paragraph{What did not work.}
+\emph{Planning once per box.} Open-loop CEM adds half a box to the script (Table~\ref{tab:exp-a}), although a grip
+closed 45\% further than the script's, set manually and used without any search, stacks 4.00 boxes on 20 scenes. A
+good grip therefore existed inside the search space, and the world model did not rank it first.
+
+\emph{A world model trained on the course data alone.} The search repeatedly moved into actions on which the model
+had not been trained and was wrong: grips too loose to hold, which the model approved; the hand leaving a released
+box, which the model predicted to rise with the hand; and offsets that vary during a grasp. Each was corrected by
+training data that resembles what the planner commands (stage 3), and none was visible in the prediction error on
+held-out clips of the course data.
+
+\emph{Short horizons and more search.} With $H \le 20$ CEM is no better than random offsets without a world model
+(Table~\ref{tab:exp-a}), because the rollout ends before the lift reveals whether the grip holds. Spending more
+computation on the search did not compensate: a second CEM iteration lowered the score from 2.80 to 2.17 at $H = 20$,
+and from 3.53 to 3.43 at $H = 40$ with an earlier fine-tuned world model, at twice the agent time.
+
+\emph{A cost that tracks the script.} Our first cost required the held box to follow the wrist path of the script.
+The search then raised the hand early to cancel the lag of the box during the lift, which spoiled grasps (2.53
+against 2.80 at $H = 20$). The cost of Eq.~\ref{eq:cost} instead compares the box with the candidate's own hand.
+
+\emph{Searching the placement.} An early version of the search, built on the course controller's motion during
+development, included the release position and the carry height. For the first box alone it lowered the number of
+successful placements from 100 to between 93 and 95 of 100 scenes. The script now
+computes the placement from the estimated offset of the box in the hand, and the search is confined to the grasp.
+
+\emph{Vision as the only source of state.} Without the world model's prediction the vision model loses the held box
+and the agent stacks nothing (Experiment~B).
+
+\paragraph{Limitations.}
+The settings of the planner were selected on 30 held-out scenes, with ground-truth poses and a single sampler seed;
+only the official evaluation is free of this selection. The model-free baseline with random offsets, at 2.83, shows
+that much of the task is solved by the script and feedback, and the world model contributes the step from there to
+4.00. Outcomes of single episodes are not identical across hardware: rerunning four official episodes on a different
+GPU changed the number of boxes in one of them.

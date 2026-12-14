@@ -1,7 +1,7 @@
 % Rubric: Writing (10). A code link and the command behind each number; an AI-use statement.
 \newcommand{\codecommit}{\todo{commit hash}}% the frozen commit: filled in when the code is frozen
 
-\paragraph{Code.} The code is in a private repository shared with the course staff,
+\paragraph{Code.} The code is in a public repository,
 \url{https://github.com/dekahaedra/cis6280-box-stacking}, frozen at commit \codecommit.
 \texttt{README.md} gives the setup (\texttt{bash setup.sh})
 and lists what the agent uses at test time. The JSON reports that \texttt{evaluate.py} wrote for every official run are
@@ -10,59 +10,28 @@ harness that scores episodes from simulator state and is never imported by the a
 (\texttt{tests/test\_separation.py}). The code that trains the world model is not in the repository and is available
 to the course staff on request; the checkpoints of all three training stages are in \texttt{checkpoints/}.
 
-\paragraph{Commands.} Every command runs from the repository root after \texttt{bash setup.sh}. The first three lines
-define the abbreviations used below.
+\paragraph{Commands.} One script per table, run from the repository root after \texttt{bash setup.sh}.
 
-{\scriptsize
+{\small
 \begin{verbatim}
-export MUJOCO_GL=egl
-E="uv run python eval_course.py course/replan_h80_k20_i1_ft3.agent --kind df --target-count 4 \
-   --horizon 1795 --gpus 0"
-D="uv run python dev/run.py"
-
-# Official results table (the course's evaluate.py; one JSON report per call)
-$E --scenes 300 --sample-seeds 0 --workers 3 --out-dir results/run/s0               # seed 0
-$E --scenes 10 --start-seed S --sample-seeds 2 --workers 1 --out-dir results/run/s2_S    # seed 2, per chunk
-$E --scenes 10 --start-seed S --sample-seeds 3 --workers 1 --out-dir results/run/s3_S    # seed 3, per chunk
-uv run python results/summarize.py     # every row of the table, the pooled mean, the compute ratio
-
-# Compute ratio: agent_s of ours (29.5 s) and of the baseline planner (13.8 s), one worker, idle GPU
-$E --scenes 20 --sample-seeds 0 --workers 1 --out-dir results/run/timing20
-cd third_party/cis6280 && uv run --project ../.. python -m assignment.training.planning.evaluate \
-    checkpoints/policy/df-smwm-c1-sigma04/policy.pt --world-model checkpoints/jepa/smwm-c3/model.pt \
-    --kind goal --goals dataset/goals/scripted-val100-every80/goals.npz --scenes 5 --target-count 4 \
-    --horizon 1795 --sample-seeds 0 --workers 1 --gpus 0 \
-    --configs '{"candidates":16,"generate":16,"execute":1,"tau":0.25}'
-
-# Experiment A table (ground-truth poses, held-out dataset scenes)
-$D --config oneshot_script --scenes 20             # open loop, script                           2.25
-$D --config oneshot_cem --scenes 30                # open loop, + CEM                            2.77
-$D --config replan_none --scenes 30                # closed loop, script                         2.20
-$D --config replan_explore --scenes 30             # closed loop, + random offsets               3.00
-$D --config replan_h20_k10_i1 --scenes 30          # closed loop, + CEM, H = 20                  2.80
-$D --config replan_h80_k20_i1 --scenes 30          # closed loop, + CEM, H = 80                  3.63
-$D --config replan_h80_k20_i1_ft3 --scenes 30      # closed loop, + fine-tuned world model       4.00
-$D --config NAME --scenes 3 --suffix _timing       # agent time column: three scenes, alone on the GPU
-
-# Experiment B table (same planner, 30 held-out dataset scenes)
-$D --config replan_h80_k20_i1_ft3 --state vision --scenes 30     # vision model only             0.00
-$D --config replan_h80_k20_i1_ft3 --state model  --scenes 30     # world model only              3.10
-$D --config replan_h80_k20_i1_ft3 --state filter --scenes 30     # vision + world model          3.73
-$D --config replan_h80_k20_i1_ft3 --state true   --scenes 30     # ground-truth poses            4.00
-
-# Settings table: rollout step of the world model with 256 candidates (3.4 ms)
-uv run python dev/bench.py --model wm_stage2 --batch 256
+bash scripts/table_official.sh        # official results table, compute ratio
+bash scripts/table_experiment_a.sh    # Experiment A table
+bash scripts/table_experiment_b.sh    # Experiment B table
+bash scripts/table_settings.sh        # settings table: rollout step of the world model
 \end{verbatim}
 }
 
-Seed 0 of the official evaluation was run as one call. Seeds 2 and 3 were run in consecutive chunks (the first chunk
-of seed 2 has 25 scenes, all others 10), where \texttt{S} is the first scene seed of the chunk; the file name of each
-report in \texttt{results/official/} gives its \texttt{S}. The two baseline scores, 1.27 and 1.41, are the course's
-published numbers; the baseline command above only measures its agent time, with the course's checkpoints and goal
-images downloaded as in the course README. Each \texttt{dev/run.py} call prints the mean boxes stacked, the share of
-scenes reaching all four, the mean standing at the end and the mean agent time, and writes them per episode to
-\texttt{results/dev/}. The two single-source rows of Experiment B were measured with the first version of the
-tracker; the repository holds the current one, so those two commands reproduce the comparison but not necessarily the
-exact values.
+\texttt{table\_official.sh} runs the course's \texttt{evaluate.py} on the 300 validation scenes with sampler seeds 0, 2
+and 3, then the two agent-time runs behind the compute ratio (ours on 20 scenes and the course's baseline planner on 5,
+one worker each), and prints the table with \texttt{results/summarize.py}. The two baseline scores, 1.27 and 1.41, are
+the course's published numbers; the script only measures the baseline's agent time. The scripts of Experiments A and B
+print one line per table row: the mean boxes stacked, the share of scenes reaching all four, the mean standing at the
+end and the mean agent time. Our reported runs of seeds 2 and 3 were split into chunks of consecutive scenes, one
+report file per chunk in \texttt{results/official/}.
 
-\paragraph{AI-use statement.} \todo{which AI tools, for which parts, and how.}
+\paragraph{AI-use statement.} We used Claude Code (Anthropic) throughout the project. Under our direction it wrote
+most of the code (the world model and its training, the vision model and Kalman filter, the script and planner, the
+evaluation harness), launched and monitored the training and evaluation runs, and compiled their results into tables.
+It also drafted the text, figures and tables of this report, which we directed, revised and checked against the code
+and the saved results. The hypothesis, the design of the method, the choice of experiments and the conclusions are
+our own, and we take responsibility for every statement and number in the report.

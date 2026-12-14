@@ -1,0 +1,135 @@
+{
+ "code": "9540172640099ac764e3eeca52d09265dbb018fb",
+ "kind": "df",
+ "policy": "course/replan_h80_k20_i1_ft3.agent",
+ "world_model": null,
+ "config": {},
+ "split": "val",
+ "goals": null,
+ "sample_seed": 2,
+ "seeds": [
+  103203,
+  103240
+ ],
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "terminate_on_ground": false
+ },
+ "summary": {
+  "episodes": 5,
+  "success": 0.8,
+  "reached": {
+   "placed>=1": 1.0,
+   "placed>=2": 1.0,
+   "placed>=3": 1.0,
+   "placed>=4": 0.8
+  },
+  "max_placed_hist": {
+   "3": 1,
+   "4": 4
+  },
+  "grasped": 1.0,
+  "lifted": 1.0,
+  "mean_steps_success": 1531.0,
+  "ground_fall_episodes": 0.0,
+  "mean_max_placed": 3.8
+ },
+ "wall_s": 326.1,
+ "episodes": [
+  {
+   "scene_seed": 103203,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "final_count": 1,
+   "first_placement_step": 269,
+   "ground_falls": 0,
+   "grasp_steps": 913,
+   "lifted_steps": 623,
+   "stage_steps": [
+    269,
+    659,
+    1093
+   ],
+   "agent_s": 67.6,
+   "seconds": 74.5
+  },
+  {
+   "scene_seed": 103208,
+   "success": true,
+   "steps": 1715,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 321,
+   "ground_falls": 0,
+   "grasp_steps": 925,
+   "lifted_steps": 731,
+   "stage_steps": [
+    321,
+    659,
+    1014,
+    1706
+   ],
+   "agent_s": 62.6,
+   "seconds": 69.1
+  },
+  {
+   "scene_seed": 103222,
+   "success": true,
+   "steps": 1485,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 280,
+   "ground_falls": 0,
+   "grasp_steps": 831,
+   "lifted_steps": 673,
+   "stage_steps": [
+    280,
+    677,
+    1105,
+    1476
+   ],
+   "agent_s": 54.2,
+   "seconds": 60.2
+  },
+  {
+   "scene_seed": 103224,
+   "success": true,
+   "steps": 1461,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 330,
+   "ground_falls": 0,
+   "grasp_steps": 874,
+   "lifted_steps": 682,
+   "stage_steps": [
+    330,
+    707,
+    1082,
+    1452
+   ],
+   "agent_s": 54.3,
+   "seconds": 59.9
+  },
+  {
+   "scene_seed": 103240,
+   "success": true,
+   "steps": 1463,
+   "max_placed": 4,
+   "final_count": 4,
+   "first_placement_step": 271,
+   "ground_falls": 0,
+   "grasp_steps": 864,
+   "lifted_steps": 693,
+   "stage_steps": [
+    271,
+    653,
+    1082,
+    1452
+   ],
+   "agent_s": 54.3,
+   "seconds": 60.1
+  }
+ ]
+}

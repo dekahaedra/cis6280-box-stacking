@@ -1,5 +1,4 @@
-% Outline only: header, two sentences, one table, to-do stubs. Numbers are from final_project/policy/report/table.md
-% (its "Round 3", "Round 4" and "Round 5" sections), which is generated from the saved runs.
+% Numbers are from the saved development runs (rounds 3 to 5) and the grasp probe.
 % Rows are named only by the parts the Method section defines: script, CEM, world model, vision model, Kalman filter,
 % horizon H, steps executed K, training stage.
 % Mapping to the rubric (Training track): Experiment A = with and without world-model ranking of candidates;
@@ -11,68 +10,79 @@
 
 Model-based refinement of the script outperforms a model-free baseline only in closed loop, when the planning horizon
 covers the lift and the world model has been fine-tuned on failed grasps. Under open-loop execution CEM increases the
-mean number of stacked boxes from 2.25 to 2.77; in closed loop, random offsets without a world model attain 3.00,
+mean number of stacked boxes from 2.25 to 2.77; in closed loop, random offsets without a world model attain 2.83,
 whereas CEM attains 2.80 at $H = 20$, 3.63 at $H = 80$, and 4.00 with the stage 3 world model
 (Table~\ref{tab:exp-a}).
 
 \begin{table}[h]
 \centering
 \small
-\caption{\todo{caption.} Ground-truth box poses in place of the vision model; held-out dataset scenes.
-Boxes stacked, of 4.}
+\caption{\textbf{Planning with and without the world model.} Ground-truth box poses in place of the vision model; 30
+held-out dataset scenes (20 for the open-loop script). Boxes stacked, of 4. CEM rows use the stage 2 world model
+unless noted. Agent time is the mean over three scenes run alone on the GPU.}
 \label{tab:exp-a}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-Planner & Scenes & Boxes stacked & Reaching all 4 & Agent time \\
+Planner & Boxes stacked & Reaching all 4 & Agent time \\
 \midrule
-\multicolumn{5}{@{}l}{\emph{Open loop: one plan per box}} \\
-CEM, no script & \multicolumn{4}{c}{\todo{not run: no such experiment exists yet}} \\
-Script & 20 & 2.25 & 0\% & 0.05 s \\
-\texttt{+} CEM & 30 & 2.77 & 30\% & 20.1 s \\
+\multicolumn{4}{@{}l}{\emph{Open loop: one plan per box}} \\
+Script & 2.25 & 0\% & 0.05 s \\
+\texttt{+} CEM & 2.77 & 30\% & 20.1 s \\
 \midrule
-\multicolumn{5}{@{}l}{\emph{Closed loop: Algorithm~\ref{alg:loop}, $K = 20$}} \\
-Script & 30 & 2.20 & 0\% & 0.2 s \\
-\texttt{+} random offsets, no world model & 30 & 3.00 & 27\% & 0.2 s \\
-\texttt{+} CEM, $H = 20$ & 30 & 2.80 & 7\% & 11.9 s \\
-\texttt{+} CEM, $H = 80$ & 30 & 3.63 & 70\% & 19.5 s \\
-\texttt{+} CEM, on-policy fine-tuned world model & 30 & 4.00 & 100\% & 20.6 s \\
+\multicolumn{4}{@{}l}{\emph{Closed loop: Algorithm~\ref{alg:loop}, $K = 20$}} \\
+Script & 2.20 & 0\% & 0.2 s \\
+\texttt{+} random offsets, no world model & 2.83 & 20\% & 0.2 s \\
+\texttt{+} CEM, $H = 20$ & 2.80 & 7\% & 11.9 s \\
+\texttt{+} CEM, $H = 80$ & 3.63 & 70\% & 19.5 s \\
+\texttt{+} CEM, on-policy fine-tuned world model & 4.00 & 100\% & 20.6 s \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\todo{The "CEM, no script" row needs a run we do not have (CEM over raw 25-d action sequences, no script underneath).}
+\paragraph{Setup.} Every row executes the same script; the rows differ in what is added to it. In open loop the
+offsets are chosen once per box, before the hand moves, and the resulting plan is executed without feedback. In closed
+loop the script is recomputed from the state every $K$ steps and a failed grasp is retried. The model-free baseline
+draws one random offset per grasp attempt (wrist offsets with the standard deviations of the search, grip closure
+uniformly between 0.7 and 1.6 times the script's) and executes it without ranking, so no world model is involved. The row with $H = 20$ executes $K = 10$ steps per search.
 
-\todo{Why open-loop CEM adds little: one plan per box, made before anything is observed, ranked by a world model that
-approves grasps that fail (grasp probe: the simulator holds 25\% of random grasps, the model predicts 49\%).}
+\paragraph{Open loop.} A single search per box recovers little because it relies on the world model exactly where
+the model is least reliable. On random grasps drawn at twice the search width, the simulator holds the box in 25\% of
+cases, while the stage 2 world model predicts that it holds in 49\%; the search therefore settles on grips that the
+model approves and the simulator does not, and nothing corrects the choice afterwards.
 
-\todo{Confirmation on 100 held-out scenes: script 1.94, + random offsets 2.93, + CEM with the stage 3 world model 3.88.}
+\paragraph{Closed loop.} Feedback alone does not help the script, which repeats the same failing grip (2.20), but it
+makes variation of the grip sufficient to reach 2.83 without any model. The world model improves on this baseline
+only once the horizon extends from the choice of the grip to its consequence. With the stage 2 world model the score
+rises with the horizon, 2.30, 2.80, 3.23, 3.50 and 3.63 for $H = 10$, 20, 40, 60 and 80, while the agent time is
+governed by $H / K$ and remains near 20~s at $H = 80$, $K = 20$. Fine-tuning on the episodes of our own script
+(stage 3) accounts for the remaining gain, from 3.63 to 4.00.
 
-\todo{Score against compute: the sweep over $H$ with agent times ($H$ = 10 / 20 / 40 / 60 / 80), as a small plot or
-one sentence.}
-
-\todo{State that $H$, $K$ and the world model were selected on these same 30 scenes.}
+\paragraph{Confirmation.} The horizon, the number of executed steps and the world model were selected on these 30
+scenes. On 100 held-out scenes, which include the 30, the ordering is unchanged: the script attains 1.94, random
+offsets without a world model 2.93, and CEM with the stage 3 world model 3.88.
 
 % Rubric: Experiment B (10), Training track: evidence for each stage we changed.
-\subsection{Experiment B: vision and the world model are complementary}
+\subsection{Experiment B: sources of the state estimate}
 \label{sec:exp-b}
 
-Neither the vision model nor the world model suffices as the sole source of the state estimate; fused by the Kalman
-filter they recover most of the performance obtained with ground-truth poses. With the planner fixed, the vision model
-alone stacks no boxes and the world model alone stacks 3.10, whereas their combination stacks 3.73, against 4.00 with
-ground-truth poses (Table~\ref{tab:exp-b}).
+The vision model does not suffice as the sole source of the state estimate, whereas the world model alone, started
+from the first frame, comes close to the Kalman filter that fuses the two. With the planner fixed, the vision model
+alone stacks no boxes, the world model alone stacks 3.67 and their combination 3.73, against 4.00 with ground-truth
+poses (Table~\ref{tab:exp-b}). Thirty scenes do not separate the last two scores; the measurable benefit of the
+fusion is a more accurate estimate.
 
 \begin{table}[h]
 \centering
 \small
-\caption{\todo{caption.} Same planner in every row (last row of Table~\ref{tab:exp-a}); 30 held-out dataset scenes.
-Boxes stacked, of 4.}
+\caption{\textbf{Sources of the state estimate.} The same planner in every row (last row of Table~\ref{tab:exp-a});
+30 held-out dataset scenes. Boxes stacked, of 4.}
 \label{tab:exp-b}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Source of the state estimate & Boxes stacked & Reaching all 4 & Standing at the end \\
 \midrule
 Vision model only & 0.00 & 0\% & 0.00 \\
-World model only, after the first frame & 3.10 & 27\% & 2.37 \\
+World model only, after the first frame & 3.67 & 80\% & 3.53 \\
 Vision model + world model (Kalman filter) & 3.73 & 77\% & 3.60 \\
 \midrule
 Ground-truth poses & 4.00 & 100\% & 3.93 \\
@@ -80,14 +90,18 @@ Ground-truth poses & 4.00 & 100\% & 3.93 \\
 \end{tabular}
 \end{table}
 
-\todo{Why each fails alone. Vision only: the held box is partly occluded and, without a prediction, the estimate stays
-on the table, so the agent regrasps indefinitely. World model only: no drift on untouched boxes, but the error of each
-placed box is never corrected (90th-percentile pose error 3.5~cm, against 0.5~cm with the filter).}
+\paragraph{Vision model only.} Without a prediction, the estimate of a box remains where the box was last measured.
+Once the fingers close around a box, the measurement is partly occluded and its search region is centred on a pose
+the box has left; the estimate stays on the table, the script concludes that the grasp has failed, and the agent
+regrasps until the episode ends.
 
-\todo{Pose-error columns (median and 90th percentile) if space allows; pointer to the error-over-time figure
-(the tracker error plots).}
+\paragraph{World model only.} The first frame initialises every box, after which the estimate is the world model's
+prediction for the held box and a constant for the others. Boxes that are never touched do not drift, and the stage 3 world model predicts the held box well enough that the
+agent stacks 3.67 boxes, with 3.53 standing at the end, against 3.73 and 3.60 with the Kalman filter. The error of a
+placed box is however never corrected: over all steps and boxes the 90th percentile of the position error is 1.3~cm,
+against 0.6~cm with the Kalman filter on the same scenes (medians 0.26~cm and 0.24~cm).
 
-\todo{Note that the two single-source rows were run with the first version of the tracker.}
-
-\todo{The rubric asks for evidence for \emph{each} stage we changed: this section covers state estimation,
-Experiment A covers the planner and training stage 3. Training stages 1--2 have rollout-error evidence only.}
+\paragraph{Evidence per stage.} The two experiments cover the stages we changed. Experiment~A isolates the planner
+(script, feedback, horizon) and training stage 3, and Experiment~B isolates the state estimate. For training stages 1
+and 2 we have no closed-loop ablation. The stage 2 world model attains a median position error of 0.7~cm at the end
+of held-out clips, yet Experiment~A shows that this accuracy did not predict its usefulness for planning.

@@ -1,5 +1,5 @@
 % CIS 6280 final project report. Build: latexmk -pdf main.tex  (TeX Live; output main.pdf)
-% The sections are the graded items of the rubric (final_project/_notes/00_grading_rubric.md), in its order.
+% The sections are the graded items of the rubric, in its order.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -46,9 +46,12 @@
 % Rubric: Official results (10). All 300 scenes with seeds 0, 2 and 3, next to both baselines (1.27 and 1.41). Config and compute ratio.
 \section{Experiments}
 \label{sec:experiments}
-\todo{Two or three sentences in the style of the Method opening: the questions the experiments answer (how the agent
-scores on the course benchmark; whether planning with the world model improves on the script; whether vision and the
-world model are both needed), and the two evaluation sets (course benchmark; held-out dataset scenes).}
+We evaluate the agent on three questions: how it scores on the course benchmark (\S\ref{sec:official}), whether
+planning with the world model improves on the script (\S\ref{sec:exp-a}), and what the vision model and the world
+model each contribute to the state estimate (\S\ref{sec:exp-b}). The official results use the course's evaluator on
+its 300 validation scenes. The two experiments use our development harness on held-out scenes of the course dataset,
+which share no scene with the training data of the world model or with the benchmark, and report the same score, the
+largest number of boxes standing in one tower.
 
 \subsection{Official results}
 \label{sec:official}
@@ -59,6 +62,7 @@ world model are both needed), and the two evaluation sets (course benchmark; hel
 
 % Rubric: Analysis (10). Failure cases and what didn't work.
 \section{Analysis: failure cases and what did not work}
+\input{sections/analysis}
 
 % Rubric: Writing (10). A code link and the command behind each number; an AI-use statement.
 \section{Code, commands and AI-use statement}
