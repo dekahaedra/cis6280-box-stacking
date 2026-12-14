@@ -46,6 +46,20 @@ The agent needs no policy checkpoint, no course world model and no goal images. 
 only names the report file, `--world-model` and `--goals` are accepted and unused, `--kind df` and `--kind goal` both
 work, and `--configs` keys that belong to the baseline planner are ignored.
 
+## Tables of the report
+
+One script per table, run from the repository root after `bash setup.sh`. Each prints the numbers of its table.
+
+| Script | Table | Runs |
+|---|---|---|
+| `scripts/table_official.sh` | Official results, compute ratio | `evaluate.py` on the 300 validation scenes with sampler seeds 0, 2 and 3; the two agent-time runs (ours on 20 scenes, the course's baseline planner on 5); `results/summarize.py` |
+| `scripts/table_experiment_a.sh` | Experiment A | `dev/run.py` with ground-truth poses, one line per row |
+| `scripts/table_experiment_b.sh` | Experiment B | `dev/run.py` with each source of the state estimate, one line per row |
+| `scripts/table_settings.sh` | Settings | `dev/bench.py`: time of one rollout step of the world model |
+
+`dev/` is the development harness. It scores episodes from simulator state and can give the planner ground-truth
+poses; the agent under `stack/` never imports it.
+
 ## Results
 
 `results/official/` holds the JSON reports that `evaluate.py` wrote. `uv run python results/summarize.py` prints the
@@ -82,6 +96,8 @@ Three things to know when reading them:
 | `stack/predictor.py`, `stack/world_model/` | The learned world model, inference only |
 | `stack/configs.py` | Planner settings by name |
 | `checkpoints/` | The world model after training stages 1, 2 and 3 (`wm_stage3` is the submitted one) |
+| `dev/` | Development harness for Experiments A and B: reads simulator state, not part of the agent |
+| `scripts/` | One script per table of the report |
 | `tests/test_separation.py` | Checks that nothing under `stack/` reads simulator state or steps physics |
 | `_writeup/` | The report |
 

@@ -29,11 +29,12 @@ Planner & Boxes stacked & Reaching all 4 & Agent time \\
 Script & 2.25 & 0\% & 0.05 s \\
 \texttt{+} CEM & 2.77 & 30\% & 20.1 s \\
 \midrule
-\multicolumn{4}{@{}l}{\emph{Closed loop: Algorithm~\ref{alg:loop}, $K = 20$}} \\
+\multicolumn{4}{@{}l}{\emph{Closed loop: Algorithm~\ref{alg:loop}}} \\
 Script & 2.20 & 0\% & 0.2 s \\
 \texttt{+} random offsets, no world model & 2.83 & 20\% & 0.2 s \\
 \texttt{+} CEM, $H = 20$ & 2.80 & 7\% & 11.9 s \\
 \texttt{+} CEM, $H = 80$ & 3.63 & 70\% & 19.5 s \\
+\texttt{+} CEM, $H = 80$, stage 1 world model & 3.60 & 60\% & 20.2 s \\
 \texttt{+} CEM, on-policy fine-tuned world model & 4.00 & 100\% & 20.6 s \\
 \bottomrule
 \end{tabular}
@@ -43,7 +44,7 @@ Script & 2.20 & 0\% & 0.2 s \\
 offsets are chosen once per box, before the hand moves, and the resulting plan is executed without feedback. In closed
 loop the script is recomputed from the state every $K$ steps and a failed grasp is retried. The model-free baseline
 draws one random offset per grasp attempt (wrist offsets with the standard deviations of the search, grip closure
-uniformly between 0.7 and 1.6 times the script's) and executes it without ranking, so no world model is involved. The row with $H = 20$ executes $K = 10$ steps per search.
+uniformly between 0.7 and 1.6 times the script's) and executes it without ranking, so no world model is involved. The two rows without a world model recompute the script every $K = 5$ steps; the row with $H = 20$ executes $K = 10$ steps per search and the rows with $H = 80$ execute $K = 20$.
 
 \paragraph{Open loop.} A single search per box recovers little because it relies on the world model exactly where
 the model is least reliable. On random grasps drawn at twice the search width, the simulator holds the box in 25\% of
@@ -102,6 +103,8 @@ placed box is however never corrected: over all steps and boxes the 90th percent
 against 0.6~cm with the Kalman filter on the same scenes (medians 0.26~cm and 0.24~cm).
 
 \paragraph{Evidence per stage.} The two experiments cover the stages we changed. Experiment~A isolates the planner
-(script, feedback, horizon) and training stage 3, and Experiment~B isolates the state estimate. For training stages 1
-and 2 we have no closed-loop ablation. The stage 2 world model attains a median position error of 0.7~cm at the end
-of held-out clips, yet Experiment~A shows that this accuracy did not predict its usefulness for planning.
+(script, feedback, horizon) and the training stages, and Experiment~B isolates the state estimate. With the planner
+fixed at $H = 80$, the world model after stages 1, 2 and 3 stacks 3.60, 3.63 and 4.00 boxes
+(Table~\ref{tab:exp-a}). Stage 2 thus brings no measurable gain in closed loop on these scenes, and stage 3 accounts
+for the improvement. The stage 2 world model attains a median position error of 0.7~cm at the end of held-out clips,
+yet this accuracy did not predict its usefulness for planning.
