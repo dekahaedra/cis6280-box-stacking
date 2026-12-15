@@ -1,0 +1,1918 @@
+{
+  "schema": "cis6280-candidates32-subsets-v1",
+  "population_scenes": [
+    100035,
+    100038,
+    100057,
+    100060,
+    100069,
+    100072,
+    100078,
+    100085,
+    100087,
+    100098,
+    100102,
+    100137,
+    100145,
+    100152,
+    100164,
+    100166,
+    100169,
+    100175,
+    100183,
+    100186,
+    100187,
+    100195,
+    100219,
+    100221,
+    100223,
+    100236,
+    100246,
+    100258,
+    100279,
+    100287,
+    100306,
+    100343,
+    100349,
+    100353,
+    100379,
+    100395,
+    100413,
+    100415,
+    100434,
+    100436,
+    100443,
+    100448,
+    100449,
+    100450,
+    100463,
+    100480,
+    100492,
+    100501,
+    100509,
+    100510,
+    100514,
+    100518,
+    100549,
+    100558,
+    100567,
+    100582,
+    100586,
+    100593,
+    100606,
+    100609,
+    100613,
+    100620,
+    100631,
+    100636,
+    100670,
+    100684,
+    100728,
+    100730,
+    100743,
+    100747,
+    100749,
+    100757,
+    100764,
+    100768,
+    100795,
+    100804,
+    100851,
+    100857,
+    100861,
+    100883,
+    100895,
+    100902,
+    100917,
+    100937,
+    100947,
+    100955,
+    100960,
+    100967,
+    100968,
+    100971,
+    100973,
+    100974,
+    100976,
+    101015,
+    101025,
+    101059,
+    101061,
+    101064,
+    101070,
+    101075,
+    101086,
+    101096,
+    101109,
+    101123,
+    101128,
+    101136,
+    101137,
+    101156,
+    101177,
+    101180,
+    101197,
+    101206,
+    101223,
+    101235,
+    101241,
+    101244,
+    101260,
+    101275,
+    101282,
+    101299,
+    101310,
+    101316,
+    101361,
+    101362,
+    101364,
+    101401,
+    101410,
+    101414,
+    101421,
+    101435,
+    101453,
+    101463,
+    101483,
+    101489,
+    101492,
+    101503,
+    101523,
+    101531,
+    101532,
+    101535,
+    101548,
+    101555,
+    101564,
+    101568,
+    101573,
+    101574,
+    101585,
+    101593,
+    101606,
+    101634,
+    101647,
+    101663,
+    101682,
+    101691,
+    101697,
+    101726,
+    101730,
+    101731,
+    101744,
+    101782,
+    101787,
+    101797,
+    101800,
+    101808,
+    101824,
+    101836,
+    101839,
+    101845,
+    101849,
+    101866,
+    101870,
+    101898,
+    101932,
+    101937,
+    101945,
+    101969,
+    101971,
+    101972,
+    101978,
+    101987,
+    101995,
+    101999,
+    102027,
+    102031,
+    102040,
+    102052,
+    102085,
+    102105,
+    102136,
+    102152,
+    102165,
+    102183,
+    102186,
+    102188,
+    102189,
+    102192,
+    102193,
+    102197,
+    102217,
+    102221,
+    102222,
+    102224,
+    102227,
+    102232,
+    102243,
+    102251,
+    102254,
+    102284,
+    102307,
+    102317,
+    102329,
+    102330,
+    102331,
+    102337,
+    102352,
+    102359,
+    102377,
+    102390,
+    102394,
+    102395,
+    102399,
+    102400,
+    102404,
+    102418,
+    102422,
+    102435,
+    102449,
+    102457,
+    102461,
+    102477,
+    102480,
+    102486,
+    102489,
+    102495,
+    102500,
+    102511,
+    102536,
+    102538,
+    102539,
+    102557,
+    102587,
+    102590,
+    102601,
+    102626,
+    102650,
+    102657,
+    102686,
+    102693,
+    102697,
+    102704,
+    102716,
+    102718,
+    102724,
+    102725,
+    102732,
+    102743,
+    102745,
+    102752,
+    102759,
+    102766,
+    102780,
+    102787,
+    102808,
+    102818,
+    102824,
+    102827,
+    102834,
+    102844,
+    102848,
+    102853,
+    102864,
+    102871,
+    102880,
+    102933,
+    102956,
+    102957,
+    102986,
+    102988,
+    102989,
+    102998,
+    103002,
+    103026,
+    103032,
+    103039,
+    103084,
+    103099,
+    103105,
+    103122,
+    103125,
+    103141,
+    103154,
+    103180,
+    103184,
+    103185,
+    103190,
+    103203,
+    103208,
+    103222,
+    103224,
+    103240
+  ],
+  "population_sample_seeds": [
+    0,
+    2,
+    3
+  ],
+  "population_episodes": 900,
+  "hybrid_selection_seed": 628032,
+  "ablation_selection_seed": 628033,
+  "sampling": "Stratified without replacement: hybrid 100 pairs per sampler seed; nested ablations 34/33/33.",
+  "hybrid_pairs": [
+    {
+      "scene_seed": 100035,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100060,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100072,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100087,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100102,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100145,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100183,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100186,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100195,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100223,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100343,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100349,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100353,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100379,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100413,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100436,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100450,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100463,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100492,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100501,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100518,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100582,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100593,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100606,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100609,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100613,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100743,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100764,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100861,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100947,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100955,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100960,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100967,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100974,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101064,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101070,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101096,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101136,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101177,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101223,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101241,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101244,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101260,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101310,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101483,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101489,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101492,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101523,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101555,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101564,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101573,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101574,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101585,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101808,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101849,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101945,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102040,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102105,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102165,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102186,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102188,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102192,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102193,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102197,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102243,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102251,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102329,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102390,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102394,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102399,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102449,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102457,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102480,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102489,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102495,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102511,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102536,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102538,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102587,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102590,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102697,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102704,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102732,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102752,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102759,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102766,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102780,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102808,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102818,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102824,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102827,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102844,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102864,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102880,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102956,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102989,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 103026,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 103185,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 103208,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 103240,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100035,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100069,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100072,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100085,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100098,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100145,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100166,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100175,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100219,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100221,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100279,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100343,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100349,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100353,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100395,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100434,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100450,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100463,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100480,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100509,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100518,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100549,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100558,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100586,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100593,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100636,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100804,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100851,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100861,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100895,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100917,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100937,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100955,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100968,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100971,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100976,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101064,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101075,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101123,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101128,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101137,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101156,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101177,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101235,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101316,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101401,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101410,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101421,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101453,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101463,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101503,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101531,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101585,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101634,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101682,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101691,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101730,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101782,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101797,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101808,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101824,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101836,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101972,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101995,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101999,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102027,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102105,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102152,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102165,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102189,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102192,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102193,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102197,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102221,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102224,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102232,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102390,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102399,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102422,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102435,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102477,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102480,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102489,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102511,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102557,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102601,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102626,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102650,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102686,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102725,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102732,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102780,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102787,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102864,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102871,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102880,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102986,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102998,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 103002,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 103185,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100035,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100057,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100069,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100072,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100078,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100087,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100102,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100137,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100145,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100166,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100186,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100187,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100195,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100306,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100349,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100379,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100395,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100415,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100434,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100449,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100501,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100509,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100510,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100558,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100593,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100606,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100631,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100684,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100728,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100730,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100747,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100764,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100804,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100883,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100895,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100947,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100971,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101015,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101061,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101096,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101123,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101177,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101180,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101206,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101244,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101299,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101364,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101410,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101414,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101421,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101492,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101523,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101573,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101634,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101647,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101663,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101682,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101730,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101731,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101782,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101866,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101870,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101937,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101969,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101972,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101995,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102031,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102136,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102165,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102183,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102186,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102192,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102197,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102217,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102227,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102243,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102254,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102377,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102394,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102399,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102400,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102404,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102457,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102480,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102486,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102500,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102536,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102538,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102557,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102650,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102657,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102759,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102766,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102808,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102864,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102957,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 103032,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 103039,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 103099,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 103224,
+      "sample_seed": 3
+    }
+  ],
+  "ablation_pairs": [
+    {
+      "scene_seed": 100035,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100072,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100186,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100223,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100349,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100413,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100463,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100492,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100501,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100609,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100947,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100955,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100967,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101064,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101096,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101177,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101223,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101241,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101244,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101310,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101585,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 101945,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102197,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102251,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102394,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102399,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102480,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102590,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102732,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102752,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102766,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102844,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 102880,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 103208,
+      "sample_seed": 0
+    },
+    {
+      "scene_seed": 100098,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100166,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100279,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100480,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100509,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100636,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100804,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100895,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101064,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101137,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101316,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101401,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101421,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101463,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101531,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101634,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101682,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101691,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101782,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101797,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101824,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 101999,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102152,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102192,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102232,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102390,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102435,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102557,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102626,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102686,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 102780,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 103002,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 103185,
+      "sample_seed": 2
+    },
+    {
+      "scene_seed": 100069,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100102,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100137,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100186,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100379,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100449,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100501,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100509,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100558,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100728,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100895,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 100971,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101015,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101180,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101244,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101410,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101492,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101647,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101663,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101682,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101730,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101731,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101782,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 101937,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102031,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102197,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102217,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102394,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102399,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102486,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102766,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 102808,
+      "sample_seed": 3
+    },
+    {
+      "scene_seed": 103032,
+      "sample_seed": 3
+    }
+  ]
+}

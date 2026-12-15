@@ -1,0 +1,89 @@
+{
+ "scene_seeds": [
+  100035,
+  100038,
+  100057,
+  100060,
+  100069,
+  100072,
+  100078,
+  100085,
+  100087,
+  100098,
+  100102,
+  100137
+ ],
+ "sample_seeds": [
+  0,
+  2,
+  3
+ ],
+ "methods": [
+  "unranked16",
+  "latent16",
+  "hybrid16"
+ ],
+ "method_configs": {
+  "unranked16": {
+   "kind": "goal",
+   "config": {
+    "candidates": 16,
+    "generate": 16,
+    "execute": 1,
+    "n_steps": 10,
+    "lag": 0,
+    "tau": 0.25,
+    "planner": "physical",
+    "ranking": "first"
+   }
+  },
+  "latent16": {
+   "kind": "goal",
+   "config": {
+    "candidates": 16,
+    "generate": 16,
+    "execute": 1,
+    "n_steps": 10,
+    "lag": 0,
+    "tau": 0.25
+   }
+  },
+  "hybrid16": {
+   "kind": "goal",
+   "config": {
+    "candidates": 16,
+    "generate": 16,
+    "execute": 1,
+    "n_steps": 10,
+    "lag": 0,
+    "tau": 0.25,
+    "planner": "physical",
+    "ranking": "hybrid",
+    "readout_path": "/content/cis6280-physical-planning/repo/trained-readout.pt",
+    "score": {
+     "physics_weight": 0.5,
+     "visual_slack": 0.5,
+     "geometry_tolerance_m": 0.03,
+     "zone_tolerance_m": 0.01,
+     "height_weight": 0.15,
+     "motion_weight": 0.05,
+     "preservation_weight": 0.25,
+     "tail_weight": 0.6,
+     "tail_blocks": 4,
+     "use_edge_geometry": true,
+     "use_release": true
+    }
+   }
+  }
+ },
+ "workers": 3,
+ "videos": 2,
+ "gpus": "0",
+ "official_validation": false,
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "resolution": 128
+ },
+ "limitation": "Held-out scenes need the future staff command/goals; never substitute the code test split"
+}

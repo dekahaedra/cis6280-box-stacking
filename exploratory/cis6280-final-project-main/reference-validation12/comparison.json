@@ -1,0 +1,81 @@
+{
+ "scope": "Development pilot only",
+ "methods": {
+  "unranked16": {
+   "episodes": 36,
+   "mean_boxes": 0.9166666666666666,
+   "mean_agent_s": 28.963888888888885,
+   "mean_episode_wall_s": 197.12222222222223,
+   "success": 0.0,
+   "auxiliary_changes": 0,
+   "planner_selections": 0,
+   "compute_ratio": 0.44722281792837226,
+   "within_3x_cap": true,
+   "paired_vs_latent": {
+    "delta_mean_boxes": -0.25,
+    "ci95": [
+     -0.5555555555555555,
+     0.08333333333333336
+    ],
+    "independent_scenes": 12,
+    "note": "Development-validation, paired scene bootstrap; small pilots are noisy"
+   }
+  },
+  "latent16": {
+   "episodes": 36,
+   "mean_boxes": 1.1666666666666667,
+   "mean_agent_s": 64.76388888888889,
+   "mean_episode_wall_s": 231.81111111111113,
+   "success": 0.0,
+   "auxiliary_changes": 0,
+   "planner_selections": 0,
+   "compute_ratio": 1.0,
+   "within_3x_cap": true,
+   "paired_vs_latent": {
+    "delta_mean_boxes": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "independent_scenes": 12,
+    "note": "Development-validation, paired scene bootstrap; small pilots are noisy"
+   }
+  },
+  "hybrid16": {
+   "episodes": 36,
+   "mean_boxes": 1.3333333333333333,
+   "mean_agent_s": 66.96388888888889,
+   "mean_episode_wall_s": 236.4583333333333,
+   "success": 0.0,
+   "auxiliary_changes": 3516,
+   "planner_selections": 12924,
+   "compute_ratio": 1.0339695475016084,
+   "within_3x_cap": true,
+   "paired_vs_latent": {
+    "delta_mean_boxes": 0.1666666666666667,
+    "ci95": [
+     -0.1111111111111111,
+     0.4166666666666666
+    ],
+    "independent_scenes": 12,
+    "note": "Development-validation, paired scene bootstrap; small pilots are noisy"
+   }
+  }
+ },
+ "published_baselines": {
+  "policy": 1.27,
+  "planner": 1.41
+ },
+ "validation_performance_points_note": "Performance points use separate held-out scenes; these are validation results",
+ "with_vs_without_world_model_ranking": {
+  "delta_mean_boxes": 0.4166666666666667,
+  "ci95": [
+   0.027777777777777794,
+   0.8055555555555555
+  ],
+  "independent_scenes": 12,
+  "note": "Development-validation, paired scene bootstrap; small pilots are noisy"
+ },
+ "best_observed_eligible": "hybrid16",
+ "selection_caution": "Observed validation winner is not evidence of optimality/generalization; keep baseline if changes fail"
+}

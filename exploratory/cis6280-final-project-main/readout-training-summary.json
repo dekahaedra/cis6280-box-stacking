@@ -1,0 +1,103 @@
+{
+  "status": "epochs_complete",
+  "completed_epochs": 40,
+  "best_epoch": 40,
+  "best_validation": {
+    "selection_loss": 0.03227564265915088,
+    "metrics": {
+      "frames": 83554,
+      "continuous": {
+        "hand": {
+          "mae": 3.1825796128340573,
+          "rmse": 4.426626817651471,
+          "unit": "mm"
+        },
+        "center": {
+          "mae": 19.02866893959888,
+          "rmse": 49.02315882263281,
+          "unit": "mm"
+        },
+        "extent": {
+          "mae": 3.4775511879198713,
+          "rmse": 4.702599956384754,
+          "unit": "mm"
+        },
+        "linear_speed": {
+          "mae": 0.0003437603921890586,
+          "rmse": 0.014171963408484806,
+          "unit": "m/s"
+        },
+        "angular_speed": {
+          "mae": 0.005466980423134709,
+          "rmse": 0.1634298153705984,
+          "unit": "rad/s"
+        }
+      },
+      "binary": {
+        "table_support": {
+          "precision": 0.9922243083353998,
+          "recall": 0.9925231657837388,
+          "f1": 0.9923737145590307,
+          "brier": 0.00970881088312385,
+          "ece_10_bins": 0.0037528717029681243,
+          "prevalence": 0.8443790841850779,
+          "mean_probability": 0.8435148621339494,
+          "tp": 280095,
+          "fp": 2195,
+          "fn": 2110,
+          "tn": 49816
+        },
+        "hand_contact": {
+          "precision": 0.9744786926759783,
+          "recall": 0.9514023024028432,
+          "f1": 0.9628022439844407,
+          "brier": 0.004456545632458996,
+          "ece_10_bins": 0.0019451332899432378,
+          "prevalence": 0.07745290470833234,
+          "mean_probability": 0.07651604307083792,
+          "tp": 24628,
+          "fp": 645,
+          "fn": 1258,
+          "tn": 307685
+        },
+        "ground_contact": {
+          "precision": 0.007462686567164179,
+          "recall": 0.002785515320334262,
+          "f1": 0.004056795131845842,
+          "brier": 0.0013631173433630544,
+          "ece_10_bins": 0.0011694185128140447,
+          "prevalence": 0.0010741556358761998,
+          "mean_probability": 0.0011010349995181615,
+          "tp": 1,
+          "fp": 133,
+          "fn": 358,
+          "tn": 333724
+        },
+        "box_support": {
+          "precision": 0.8787583436706243,
+          "recall": 0.8873810731008978,
+          "f1": 0.8830486592369449,
+          "brier": 0.0060145934055847936,
+          "ece_10_bins": 0.0033648304510967824,
+          "prevalence": 0.03344044968922294,
+          "mean_probability": 0.03370739461394628,
+          "tp": 29753,
+          "fp": 4105,
+          "fn": 3776,
+          "tn": 965014
+        }
+      }
+    },
+    "matching": "Geometry-only, shared joint permutation over each supervised chunk"
+  },
+  "elapsed_seconds": 326.804368202,
+  "fingerprint": "518e6562993162817177e37e5ef3facbfde08aed5ed6bdd87c65a131b2bfc1b1",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA A100-SXM4-40GB"
+  },
+  "scope": "Structured readout only; no predictor updates or stacking evaluation"
+}

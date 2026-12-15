@@ -1,0 +1,18 @@
+{
+  "archive_name": "physical-v1-validation12-w3-results.zip",
+  "archive_sha256": "d9def51a68ddb4e14018efbf85536f8a21c2776055ed2db1d4b51a7ad004e392",
+  "scope": "Saved historical scores, not rerun; raw videos/journals preserved in original archive",
+  "files": {
+    "comparison.json": "430be9a3d71831e2d5522bff681c1d7e2e4b46e91ccce948a4285c8e86af8cbd",
+    "hybrid16/reports/policy.goal.0922da56610a4de8.val.n12.sample3.json": "ecaf0fb6e44fcea24c9568afb355fcbca8125302138da09c515935c3dd427f57",
+    "hybrid16/reports/policy.goal.68b40f61914a9489.val.n12.sample2.json": "ddab96653d204ba71c8d59c6325d19e380774098f92e254b597a4a865ee9b083",
+    "hybrid16/reports/policy.goal.e39dcee76365bd0b.val.n12.sample0.json": "21d7ac61ffe551daa511937bd0db0ba64f48ecd782a581e6c93d1731d1d2f453",
+    "latent16/reports/policy.goal.219b6febffd89281.val.n12.sample0.json": "4cef5ca0bc278d3b49f0e6845a15d54d7b1fa00d558b9e5adfaa3e52eefb9efa",
+    "latent16/reports/policy.goal.57a5f68a4b8031d0.val.n12.sample3.json": "0b3917a0355a26f46ba466c2e2f081e568c8bb326e62d669cbeb8ff2f616eb42",
+    "latent16/reports/policy.goal.7027c6786b10a186.val.n12.sample2.json": "46aefa8a586c48742a6df8b57b56a0a3e5b3ff0c3c0e2e82f3733261e2037eae",
+    "plan.json": "5b701fe89f70dac902f4984bb67af18e1351ff0f8cd395e4f765b0540540706f",
+    "unranked16/reports/policy.goal.b2fc8fe51cf909a7.val.n12.sample3.json": "62b170eb445a29b13e8a4be3bc79034e04b0e3219d0996729911493b5fd72fd1",
+    "unranked16/reports/policy.goal.b5548f6d9b3ac422.val.n12.sample0.json": "034e1e98f63d7a14f4f6feb71f0bb4584f1581e551058bbc74ff95210fad4a1e",
+    "unranked16/reports/policy.goal.d7fcc1c27e46ad12.val.n12.sample2.json": "a8954d6d52549d88501cb3c356ba86f9b641113523e133d236474452db15a299"
+  }
+}

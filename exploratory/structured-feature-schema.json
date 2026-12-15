@@ -1,0 +1,202 @@
+{
+  "schema_id": "cis6280-physical-readout-v1",
+  "decision_date": "2026-11-26",
+  "structured_dimensions": 59,
+  "continuous_dimensions": 35,
+  "binary_dimensions": 24,
+  "visual_latent_dimensions": 192,
+  "frozen_policy_input_dimensions": 192,
+  "role": "Auxiliary structured training targets and predicted outcomes; no privileged policy/planner input at evaluation.",
+  "scope": "Four-box VariedBoxEnv; not a complete physical state or a sufficient general-purpose dynamics model.",
+  "frame": {
+    "axes": "World axes; origin translated to (goal_x, goal_y, table_surface_z).",
+    "assignment_goal_xy_m": [
+      0.16,
+      0.0
+    ],
+    "table_surface_z_m": 0.0,
+    "assignment_goal_half_width_m": 0.085,
+    "inference_rule": "These are known assignment constants, not per-episode hidden-state inputs. Reject a task configuration that changes them until the observation contract is explicitly extended."
+  },
+  "scales": {
+    "position_m": 0.1,
+    "linear_speed_m_per_s": 0.02,
+    "angular_speed_rad_per_s": 0.1
+  },
+  "layout": [
+    {
+      "name": "hand_point_goal_relative",
+      "offset": 0,
+      "shape": [
+        3
+      ],
+      "type": "continuous",
+      "source": "privileged.hand_point",
+      "transform": "(hand_point - goal_origin)/0.1",
+      "meaning": "Recorded midpoint of thumb and middle distal bodies; approximate interaction anchor, not palm pose or a grasp-quality certificate."
+    },
+    {
+      "name": "objects",
+      "offset": 3,
+      "shape": [
+        4,
+        11
+      ],
+      "flatten_order": "object major; retain original object order in stored labels",
+      "fields": [
+        {
+          "name": "bounds_center_goal_relative",
+          "within_object_offset": 0,
+          "width": 3,
+          "type": "continuous",
+          "source": "privileged.object_bounds",
+          "transform": "((lower+upper)/2-goal_origin)/0.1"
+        },
+        {
+          "name": "bounds_half_extent",
+          "within_object_offset": 3,
+          "width": 3,
+          "type": "continuous_nonnegative",
+          "source": "privileged.object_bounds",
+          "transform": "(upper-lower)/(2*0.1)"
+        },
+        {
+          "name": "linear_speed_log",
+          "within_object_offset": 6,
+          "width": 1,
+          "type": "continuous_nonnegative",
+          "source": "privileged.object_velocity[...,3:6]",
+          "transform": "log1p(norm(world_linear_velocity)/0.02)"
+        },
+        {
+          "name": "angular_speed_log",
+          "within_object_offset": 7,
+          "width": 1,
+          "type": "continuous_nonnegative",
+          "source": "privileged.object_velocity[...,0:3]",
+          "transform": "log1p(norm(world_angular_velocity)/0.1)"
+        },
+        {
+          "name": "table_support",
+          "within_object_offset": 8,
+          "width": 1,
+          "type": "binary",
+          "source": "privileged.object_table_support",
+          "transform": "float(bool(value))"
+        },
+        {
+          "name": "hand_contact",
+          "within_object_offset": 9,
+          "width": 1,
+          "type": "binary",
+          "source": "privileged.object_hand_contacts",
+          "transform": "float(contact_count>0)"
+        },
+        {
+          "name": "ground_contact",
+          "within_object_offset": 10,
+          "width": 1,
+          "type": "binary",
+          "source": "privileged.object_ground_contacts",
+          "transform": "float(contact_count>0)"
+        }
+      ]
+    },
+    {
+      "name": "directed_box_support",
+      "offset": 47,
+      "shape": [
+        12
+      ],
+      "type": "binary",
+      "source": "privileged.object_support",
+      "pair_order": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "meaning": "Lower object i supports upper object j. Omit the known-zero diagonal; permit multiple lower supporters."
+    }
+  ],
+  "identity_contract": {
+    "stored_labels": "Original episode object slots, with corresponding axes on the support matrix; never reorder boxes independently at each frame.",
+    "training": "Predicted slots are exchangeable: use a joint 4-object permutation assignment across all object fields and both graph axes, shared over a supervised temporal window. No raw simulator ID is a model input.",
+    "scoring": "Connected count, height, release, and motion scores must be invariant to joint object/graph permutation."
+  },
+  "normalization": "Fixed physical scales and log transforms above; no clipping or train/val/test-specific renormalization. If further empirical weighting/statistics are fitted, use training scenes only.",
+  "loss_contract": "Separate continuous regression and binary-logit heads; normalize losses by group and dimension. Estimate any class-balancing weights on training labels only. Evaluate sparse relations with precision/recall and calibration, not all-negative accuracy.",
+  "inference_contract": "Structured heads use frozen visual representations/temporal predictor outputs and permitted action history only. No true hand point, object geometry, velocities, contacts, metadata material, or support labels at evaluation.",
+  "derived_not_predicted": [
+    "hand-to-box relative offsets",
+    "box lower and upper bounds",
+    "goal-zone root membership",
+    "instantaneous connected tower count",
+    "instantaneous connected tower height",
+    "release state",
+    "low-motion proxy"
+  ],
+  "excluded_from_heads": [
+    "22 finger joint angles",
+    "joint velocities and actuator targets",
+    "hand-link poses",
+    "object quaternion/Euler/full rotation matrix",
+    "angular velocity vector",
+    "linear velocity vector",
+    "contact counts and six-part force vectors",
+    "material IDs, mass, friction, density",
+    "duplicate height/count regression heads",
+    "future success, final outcome class, episode phase, and seed as inputs"
+  ],
+  "limitations": [
+    "AABBs are not full orientations or support polygons and cannot certify mechanical stability.",
+    "Speed magnitudes omit motion direction; trajectory geometry and the existing latent predictor retain the temporal modeling role.",
+    "Instantaneous support and low motion do not certify the simulator three-second stable-height score.",
+    "Exact final stable-height reconstruction would also need table-contact history and dense temporal samples; neither is supplied by 59 sparse-frame outputs alone.",
+    "Fine contacts, support, occluded geometry, and speed can be uncertain from frozen visual latents; predictive utility is not yet established."
+  ]
+}

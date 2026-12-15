@@ -1,0 +1,31 @@
+{
+  "note": "Exact reviewed code/head bundles required by the hash-pinned notebooks. No result ZIPs included.",
+  "bundles": {
+    "physical-planning-five-shards-colab-bundle.zip": {
+      "sha256": "053bf250d41f2858f88379f5a9af397dcc44deb91e7ae0f551fa753f77635d21",
+      "bytes": 1089437
+    },
+    "physical-planning-colab-bundle.zip": {
+      "sha256": "e5df6f3894aed844117475c39d1417c2704ef8af6cac89686b0bd87c223ab1ef",
+      "bytes": 1033795
+    },
+    "physical-planning-full300-five-shards-colab-bundle.zip": {
+      "sha256": "8a96e747dab64b1e9404b74f5dcc5dd63260527fb51797de5e6c4c91d1980528",
+      "bytes": 1103341
+    },
+    "physical-planning-candidates32-colab-bundle.zip": {
+      "sha256": "b5e49667c18e474c3637e422a51c20cc2a4407ee4b88b5d7e5584b7c5f970c33",
+      "bytes": 1162038
+    }
+  },
+  "notebooks": {
+    "evaluate_physical_planning_ablation32_colab.ipynb": "34a1bb55e083342985ab01b4a26f29132ccadeb56a737334674d60dfe7ef1faf",
+    "evaluate_physical_planning_colab.ipynb": "0e39df757b150b2fc97b08931aee878543f5aa9377c3e58e144374c7b9594303",
+    "evaluate_physical_planning_five_shards_colab.ipynb": "260647c4fad7b172d47ca34a2c564a2f57a1d70a24eebb78a61e59a9648df4f0",
+    "evaluate_physical_planning_full300_colab.ipynb": "b8ee53baaa7a61df610ccd99d739e51c1708e0e2f3aff07da5c92d04e17d251e",
+    "evaluate_physical_planning_hybrid32_colab.ipynb": "81bc8ff8a084dc267ed3d95e7e229c92954154199e88318452b9571de24920fe",
+    "evaluate_physical_planning_validation12_colab.ipynb": "7d07a49e01f70db6d7d3a9ba782b4b31adb832f0a32e1d85c5c0db173dadbf4c",
+    "train_physical_readout_colab.ipynb": "22770528e772e5d08697b957fb35ce2f048b3fd52c4b5a981a79e6f0b224fdf1",
+    "train_physical_readout_five_shards_colab.ipynb": "9168d73140ecc95f18cbbf498c4ba38b3d6e1c13fc9ad467c2a7d8fca8c3ab77"
+  }
+}
